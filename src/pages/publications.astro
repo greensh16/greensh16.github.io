@@ -8,6 +8,13 @@ const meta = {
 
 const journalArticles = [
 	{
+		year: "2026",
+		title: "Hacking Kilometer-Scale Models: A Participative Model for Climate Information",
+		venue: "Bulletin of the American Meteorological Society",
+		doi: "10.1175/BAMS-D-25-0183.1",
+		authors: "Gettelman, A. et al.",
+	},
+	{
 		year: "2025",
 		title: "Thermal emission from bow shocks III: Variable diffuse X-ray emission from stellar-wind bow shocks driven by dynamical instabilities",
 		venue: "Astronomy & Astrophysics",
@@ -37,14 +44,7 @@ const journalArticles = [
 	},
 	{
 		year: "2022",
-		title: "Diffuse thermal X-ray emission from bow shocks of massive stars",
-		venue: "Preprint / submitted",
-		doi: "10.5281/ZENODO.7308129",
-		authors: "Mackey, J.; Green, S.; Haworth, T. J.; Kavanagh, P.; Moutzouri, M.; Gvaramadze, V. V.",
-	},
-	{
-		year: "2022",
-		title: "Thermal emission from bow shocks II",
+		title: "Thermal emission from bow shocks: II. 3D magnetohydrodynamic models of ζ Ophiuchi",
 		venue: "Astronomy & Astrophysics",
 		doi: "10.1051/0004-6361/202243531",
 		authors: "Green, S.; Mackey, J.; Kavanagh, P.; Haworth, T. J.; Moutzouri, M.; Gvaramadze, V. V.",
@@ -54,18 +54,18 @@ const journalArticles = [
 		title: "pion: simulating bow shocks and circumstellar nebulae",
 		venue: "Monthly Notices of the Royal Astronomical Society",
 		doi: "10.1093/mnras/stab781",
-		authors: "",
+		authors: "Mackey, J.; Green, S.; Moutzouri, M.; Haworth, T. J.; Kavanagh, R. D.; Zargaryan, D.; Celeste, M.",
 	},
 	{
 		year: "2020",
 		title: "Simulations of Magnetised Stellar-Wind Bubbles",
 		venue: "Journal of Physics: Conference Series",
 		doi: "10.1088/1742-6596/1620/1/012012",
-		authors: "",
+		authors: "Mackey, J.; Green, S.; Moutzouri, M.",
 	},
 	{
 		year: "2019",
-		title: "Thermal emission from bow shocks I",
+		title: "Thermal emission from bow shocks: I. 2D hydrodynamic models of the Bubble Nebula",
 		venue: "Astronomy & Astrophysics",
 		doi: "10.1051/0004-6361/201834832",
 		authors: "Green, S.; Mackey, J.; Haworth, T. J.; Gvaramadze, V. V.; Duffy, P.",
@@ -73,6 +73,13 @@ const journalArticles = [
 ];
 
 const preprints = [
+	{
+		year: "2026",
+		title: "Quantifying the impact of climate change on Indigenous right-way burning practices in the Mimal Management Area",
+		venue: "Preprint",
+		doi: "",
+		authors: "Quail, K.; Green, S.",
+	},
 	{
 		year: "2025",
 		title: "Thermal emission from bow shocks III: Variable diffuse X-ray emission from stellar-wind bow shocks driven by dynamical instabilities",
@@ -96,14 +103,45 @@ const preprints = [
 	},
 	{
 		year: "2022",
+		title: "Diffuse thermal X-ray emission from bow shocks of massive stars",
+		venue: "Zenodo preprint",
+		doi: "10.5281/ZENODO.7308129",
+		authors: "Mackey, J.; Green, S.; Haworth, T. J.; Kavanagh, P.; Moutzouri, M.; Gvaramadze, V. V.",
+	},
+	{
+		year: "2022",
 		title: "PION: Simulations of Wind-Blown Nebulae",
 		venue: "arXiv",
 		doi: "10.48550/ARXIV.2203.04693",
-		authors: "",
+		authors: "Mackey, J.; Green, S.; Moutzouri, M.; Haworth, T. J.; Kavanagh, R. D.; Celeste, M.; Brose, R.; Zargaryan, D.; O'Rourke, C.",
 	},
 ];
 
 const software = [
+	{
+		year: "2026",
+		title: "xray-cs: v1.3.1",
+		doi: "10.5281/ZENODO.22910459",
+		authors: "Green, S.",
+	},
+	{
+		year: "2026",
+		title: "HPC Dashboard: seeing what an HPC job actually used",
+		doi: "10.5281/ZENODO.22105688",
+		authors: "Green, S.",
+	},
+	{
+		year: "2026",
+		title: "rudu: v1.5.1",
+		doi: "10.5281/ZENODO.15321604",
+		authors: "Green, S.",
+	},
+	{
+		year: "2026",
+		title: "logger-rs: resource telemetry for HPC jobs",
+		doi: "10.5281/ZENODO.22105313",
+		authors: "Green, S.",
+	},
 	{
 		year: "2026",
 		title: "feilian-3d",
@@ -120,12 +158,6 @@ const software = [
 		year: "2025",
 		title: "zarr-dump: A tool for summarizing Zarr stores",
 		doi: "10.5281/ZENODO.16810248",
-		authors: "Green, S.",
-	},
-	{
-		year: "2025",
-		title: "Rudu v1.3.0",
-		doi: "10.5281/ZENODO.15914603",
 		authors: "Green, S.",
 	},
 	{
@@ -186,44 +218,32 @@ const software = [
 ---
 
 <PageLayout meta={meta}>
-	<div class="flex items-center justify-between mb-6">
-		<h1 class="title">Publications</h1>
-		<a
-			href="https://orcid.org/0000-0003-1129-4676"
-			target="_blank"
-			rel="noreferrer"
-			aria-label="ORCID profile"
-			class="flex items-center gap-x-1.5 text-sm text-accent-base hover:underline underline-offset-2"
-		>
-			<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-				<path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.412 3.872-3.722 0-2.016-1.284-3.722-3.884-3.722h-2.285z"/>
-			</svg>
-			ORCID
-		</a>
-	</div>
+	<header class="mb-10 max-w-3xl">
+		<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-one">Research / Publications</p>
+		<h1 class="text-4xl font-bold tracking-tight text-accent-base sm:text-5xl">Research and releases.</h1>
+		<p class="mt-5 text-base leading-relaxed text-light sm:text-lg">Journal articles, preprints, and citable software from my work in climate science, astronomy, and research computing.</p>
+		<a href="https://orcid.org/0000-0003-1129-4676" target="_blank" rel="me noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-one hover:underline hover:underline-offset-4" aria-label="View Sam Green's ORCID profile">View my ORCID profile ↗</a>
+	</header>
+
+	<nav aria-label="Publication categories" class="mb-12 flex flex-wrap gap-2 border-y border-color-200 py-4">
+		<a href="#journal-articles" class="rounded-full bg-color-100 px-3 py-1.5 text-xs font-semibold text-accent-base hover:bg-accent-one/15">Journal articles <span class="ml-1 text-accent-one">{journalArticles.length}</span></a>
+		<a href="#preprints" class="rounded-full bg-color-100 px-3 py-1.5 text-xs font-semibold text-accent-base hover:bg-accent-one/15">Preprints <span class="ml-1 text-accent-one">{preprints.length}</span></a>
+		<a href="#software-releases" class="rounded-full bg-color-100 px-3 py-1.5 text-xs font-semibold text-accent-base hover:bg-accent-one/15">Software releases <span class="ml-1 text-accent-one">{software.length}</span></a>
+	</nav>
 
 	<!-- Journal Articles -->
-	<section class="mb-10">
-		<h2 class="text-lg font-semibold text-accent-two mb-4">Journal Articles</h2>
-		<ol class="flex flex-col gap-y-5 not-prose list-none">
+	<section id="journal-articles" class="mb-14" aria-labelledby="journal-title">
+		<h2 id="journal-title" class="mb-5 text-2xl font-bold tracking-tight text-accent-base">Journal articles</h2>
+		<ol class="divide-y divide-color-200 border-y border-color-200 not-prose list-none">
 			{
 				journalArticles.map((pub) => (
-					<li class="flex gap-x-4">
+					<li class="flex gap-x-4 py-5">
 						<span class="flex-shrink-0 text-sm text-lighter w-10 pt-0.5 text-right tabular-nums">{pub.year}</span>
 						<div>
-							<a
-								href={`https://doi.org/${pub.doi}`}
-								target="_blank"
-								rel="noreferrer"
-								class="font-medium text-textColor hover:text-accent-base underline-offset-2 hover:underline"
-							>
-								{pub.title}
-							</a>
+							<a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer" class="font-semibold text-accent-base hover:text-accent-one underline-offset-2 hover:underline">{pub.title}</a>
 							<p class="text-sm text-light mt-0.5 italic">{pub.venue}</p>
 							{pub.authors && <p class="text-sm text-lighter mt-0.5">{pub.authors}</p>}
-							<p class="text-xs text-lightest mt-0.5">
-								DOI: <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer" class="hover:text-accent-base">{pub.doi}</a>
-							</p>
+							<p class="text-xs text-lightest mt-0.5">DOI: <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer" class="hover:text-accent-base">{pub.doi}</a></p>
 						</div>
 					</li>
 				))
@@ -232,27 +252,22 @@ const software = [
 	</section>
 
 	<!-- Preprints -->
-	<section class="mb-10">
-		<h2 class="text-lg font-semibold text-accent-two mb-4">Preprints</h2>
-		<ol class="flex flex-col gap-y-5 not-prose list-none">
+	<section id="preprints" class="mb-14" aria-labelledby="preprints-title">
+		<h2 id="preprints-title" class="mb-5 text-2xl font-bold tracking-tight text-accent-base">Preprints</h2>
+		<ol class="divide-y divide-color-200 border-y border-color-200 not-prose list-none">
 			{
 				preprints.map((pub) => (
-					<li class="flex gap-x-4">
+					<li class="flex gap-x-4 py-5">
 						<span class="flex-shrink-0 text-sm text-lighter w-10 pt-0.5 text-right tabular-nums">{pub.year}</span>
 						<div>
-							<a
-								href={`https://doi.org/${pub.doi}`}
-								target="_blank"
-								rel="noreferrer"
-								class="font-medium text-textColor hover:text-accent-base underline-offset-2 hover:underline"
-							>
-								{pub.title}
-							</a>
+							{pub.doi ? (
+								<a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer" class="font-semibold text-accent-base hover:text-accent-one underline-offset-2 hover:underline">{pub.title}</a>
+							) : (
+								<span class="font-semibold text-accent-base">{pub.title}</span>
+							)}
 							<p class="text-sm text-light mt-0.5 italic">{pub.venue}</p>
 							{pub.authors && <p class="text-sm text-lighter mt-0.5">{pub.authors}</p>}
-							<p class="text-xs text-lightest mt-0.5">
-								DOI: <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer" class="hover:text-accent-base">{pub.doi}</a>
-							</p>
+							{pub.doi ? <p class="text-xs text-lightest mt-0.5">DOI: <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer" class="hover:text-accent-base">{pub.doi}</a></p> : <p class="text-xs text-lightest mt-0.5">Listed on ORCID; no DOI supplied</p>}
 						</div>
 					</li>
 				))
@@ -261,19 +276,19 @@ const software = [
 	</section>
 
 	<!-- Software -->
-	<section>
-		<h2 class="text-lg font-semibold text-accent-two mb-4">Software</h2>
-		<ol class="flex flex-col gap-y-5 not-prose list-none">
+	<section id="software-releases" aria-labelledby="releases-title">
+		<h2 id="releases-title" class="mb-5 text-2xl font-bold tracking-tight text-accent-base">Software releases</h2>
+		<ol class="divide-y divide-color-200 border-y border-color-200 not-prose list-none">
 			{
 				software.map((pub) => (
-					<li class="flex gap-x-4">
+					<li class="flex gap-x-4 py-5">
 						<span class="flex-shrink-0 text-sm text-lighter w-10 pt-0.5 text-right tabular-nums">{pub.year}</span>
 						<div>
 							<a
 								href={`https://doi.org/${pub.doi}`}
 								target="_blank"
 								rel="noreferrer"
-								class="font-medium text-textColor hover:text-accent-base underline-offset-2 hover:underline"
+								class="font-semibold text-accent-base hover:text-accent-one underline-offset-2 hover:underline"
 							>
 								{pub.title}
 							</a>

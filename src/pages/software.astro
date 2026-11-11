@@ -1,146 +1,42 @@
 ---
+import { softwareCategories } from "@/data/software";
 import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
-	description: "Software projects built by Sam Green — scientific tools, research software, hardware projects, and more.",
+	description: "Explore Sam Green's HPC and data tools, research software, and fun hardware projects.",
 	title: "Software",
 };
-
-type Project = {
-	name: string;
-	description: string;
-	url: string;
-	tags: string[];
-	internal?: boolean;
-};
-
-const openScienceProjects: Project[] = [
-	{
-		name: "zarr-dump",
-		description: "A command-line tool for summarising the structure and contents of Zarr stores, useful for quickly inspecting large chunked array datasets.",
-		url: "https://doi.org/10.5281/ZENODO.16810248",
-		tags: ["Python", "Zarr", "CLI"],
-	},
-	{
-		name: "Dask Cluster Setup",
-		description: "A reproducible configuration and setup guide for running distributed Dask workloads, including worker scaling, scheduler configuration, and environment bootstrapping.",
-		url: "/docs/dask-setup",
-		tags: ["Python", "Dask", "Distributed Computing"],
-		internal: true,
-	},
-];
-
-const researchProjects: Project[] = [
-	{
-		name: "Feilian-3D",
-		description: "A 3-D generative model framework built for reproducible training runs on HPC clusters. Includes a custom data pipeline, configurable loss functions, Slurm integration, and full API documentation.",
-		url: "/docs/",
-		tags: ["Python", "Deep Learning", "Slurm", "HPC"],
-		internal: true,
-	},
-	{
-		name: "sea_breeze",
-		description: "A Python library for detecting and analysing sea breeze events in atmospheric model output and observational data.",
-		url: "https://doi.org/10.5281/ZENODO.16938245",
-		tags: ["Python", "Meteorology", "Climate"],
-	},
-	{
-		name: "FrontDetection",
-		description: "A Python module for detecting weather fronts in xarray datasets, designed for use with gridded atmospheric model output.",
-		url: "https://doi.org/10.5281/ZENODO.7379134",
-		tags: ["Python", "xarray", "Meteorology"],
-	},
-	{
-		name: "Atmosphere-Cookbook",
-		description: "A cookbook of recipes for analysing atmospheric model output, covering common workflows for climate and weather data processing.",
-		url: "https://doi.org/10.5281/ZENODO.14518630",
-		tags: ["Python", "Climate", "Tutorial"],
-	},
-	{
-		name: "CNN-Atmospheric-Rivers",
-		description: "A convolutional neural network for detecting atmospheric rivers in climate model output.",
-		url: "https://doi.org/10.5281/ZENODO.12538779",
-		tags: ["Python", "Deep Learning", "Climate"],
-	},
-];
-
-const gamesAndApps: Project[] = [];
-
-const hardwareProjects: Project[] = [
-	{
-		name: "ClimTime",
-		description: "A MicroPython weather visualiser for an LED matrix. Maps temperature to colour, wind speed to waveform height, and precipitation to animated effects — all driven by live sensor data.",
-		url: "/posts/climtime/",
-		tags: ["MicroPython", "LED Matrix", "IoT"],
-		internal: true,
-	},
-	{
-		name: "Galactic Moon",
-		description: "A moon-position tracker that computes azimuth and altitude entirely on-device — no external API. Displays the moon's current sky position on an LED matrix using local astronomical math.",
-		url: "/posts/galactic-moon/",
-		tags: ["MicroPython", "Astronomy", "LED Matrix"],
-		internal: true,
-	},
-];
-
-const categories = [
-	{ title: "Open-Source Science Software", projects: openScienceProjects },
-	{ title: "Research Software", projects: researchProjects },
-	{ title: "Games & Apps", projects: gamesAndApps },
-	{ title: "Hardware & Embedded", projects: hardwareProjects },
-];
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title mb-6">Software</h1>
-	<p class="prose max-w-none text-textColor mb-10">
-		A collection of projects I've built or maintain. Source code for most of these lives on
-		<a
-			aria-label="GitHub profile"
-			class="citrus-link"
-			href="https://github.com/greensh16"
-			rel="noreferrer"
-			target="_blank"
-		>GitHub</a>. You can find more of my projects on my
-		<a
-			aria-label="GitHub repositories"
-			class="citrus-link"
-			href="https://github.com/greensh16?tab=repositories"
-			rel="noreferrer"
-			target="_blank"
-		>repositories page</a>.
-	</p>
+	<header class="mb-12 max-w-3xl">
+		<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-one">Portfolio / Software</p>
+		<h1 class="text-4xl font-bold tracking-tight text-accent-base sm:text-5xl">Software & projects.</h1>
+		<p class="mt-5 text-base leading-relaxed text-light sm:text-lg">Explore the work by area. From scientific computing on clusters to research tools and small experiments, each collection has its own story.</p>
+	</header>
 
-	<div class="flex flex-col gap-y-12">
-		{categories.map(({ title, projects }) => (
-			<section>
-				<h2 class="text-lg font-semibold text-accent-two mb-4">{title}</h2>
-				{projects.length > 0 ? (
-					<ul class="flex flex-col gap-y-4 not-prose">
-						{projects.map((project) => (
-							<li class="rounded-xl border border-special-light bg-special-light/30 p-5 transition-colors hover:border-accent-base/30">
-								<a
-									href={project.url}
-									class="text-base font-semibold text-accent-base hover:underline underline-offset-2"
-									{...(project.internal ? { "data-astro-prefetch": true } : { rel: "noreferrer", target: "_blank" })}
-								>
-									{project.name}
-								</a>
-								<p class="mt-2 text-sm text-textColor">{project.description}</p>
-								<div class="mt-3 flex flex-wrap gap-2">
-									{project.tags.map((tag) => (
-										<span class="rounded-md bg-accent-base/10 px-2 py-0.5 text-xs font-medium text-accent-base">
-											{tag}
-										</span>
-									))}
-								</div>
-							</li>
-						))}
-					</ul>
-				) : (
-					<p class="text-sm text-lighter italic">Nothing here yet.</p>
-				)}
-			</section>
-		))}
+	<nav aria-label="Software categories">
+		<ul class="grid gap-4 md:grid-cols-3">
+			{softwareCategories.map((category, index) => (
+				<li>
+					<a href={`/software/${category.slug}/`} class="group flex h-full min-h-[310px] flex-col rounded-2xl border border-color-200 bg-white/80 p-6 transition-all hover:-translate-y-1 hover:border-accent-one/50 hover:shadow-xl dark:bg-color-75">
+						<span class="flex items-start justify-between gap-3">
+							<span class="font-mono text-xs font-semibold text-accent-one">{String(index + 1).padStart(2, "0")} / 03</span>
+							<span aria-hidden="true" class="flex size-10 items-center justify-center rounded-xl bg-accent-one/10 text-lg text-accent-one transition-transform group-hover:translate-x-1">↗</span>
+						</span>
+						<span class="mt-auto block pt-14">
+							<span class="block text-2xl font-bold tracking-tight text-accent-base">{category.title}</span>
+							<span class="mt-3 block text-sm leading-relaxed text-light">{category.summary}</span>
+						</span>
+						<span class="mt-6 block border-t border-color-200 pt-4 font-mono text-xs font-semibold uppercase tracking-wider text-accent-one">{category.projects.length} projects</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+
+	<div class="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-color-200 pt-6 text-sm text-light">
+		<p>Browse the projects above, or explore all the source code on GitHub.</p>
+		<a href="https://github.com/greensh16" target="_blank" rel="me noreferrer" class="font-semibold text-accent-one hover:underline hover:underline-offset-4">GitHub ↗</a>
 	</div>
 </PageLayout>

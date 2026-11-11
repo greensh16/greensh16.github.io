@@ -1,26 +1,18 @@
 ---
-import { menuLinks, siteConfig } from "@/site.config";
+import { siteConfig } from "@/site.config";
 
 const year = new Date().getFullYear();
 ---
 
-<footer
-	class="semibold mt-auto flex w-full flex-col items-center justify-center gap-y-2 pb-4 pt-8 text-center align-top text-accent sm:flex-row sm:justify-between sm:text-sm"
->
-	<div class="me-0 font-semibold sm:me-4">
-		&copy; {siteConfig.author}
-		{year}.<span class="inline-block">&nbsp;🚀&nbsp;Astro Citrus</span>
+<footer class="flex flex-col gap-4 border-t border-color-200 py-8 text-sm text-light sm:flex-row sm:items-center sm:justify-between">
+	<div>
+		<p class="font-semibold text-accent-base">Sam Green</p>
+		<p>Software, science, and the space between.</p>
 	</div>
-	<nav
-		aria-label="More on this site"
-		class="flex justify-between space-x-4 font-medium text-light md:w-[14rem] w-auto"
-	>
-		{
-			menuLinks.map((link) => (
-				<a class="underline-offset-2 hover:text-accent hover:underline" href={link.path}>
-					{link.title}
-				</a>
-			))
-		}
-	</nav>
+	<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+		<a class="hover:text-accent-base hover:underline" href="https://github.com/greensh16" target="_blank" rel="me noreferrer">GitHub ↗</a>
+		<a class="hover:text-accent-base hover:underline" href="https://orcid.org/0000-0003-1129-4676" target="_blank" rel="me noreferrer">ORCID ↗</a>
+		<a class="hover:text-accent-base hover:underline" href="/rss.xml">RSS</a>
+		<span>© {year} {siteConfig.author}</span>
+	</div>
 </footer>

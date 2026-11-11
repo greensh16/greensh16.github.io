@@ -1,196 +1,56 @@
 ---
 import Search from "@/components/Search.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
-import { siteConfig, menuLinks } from "@/site.config";
-import { Icon } from "astro-icon/components";
+import { menuLinks } from "@/site.config";
+
+const currentPath = Astro.url.pathname;
+const isCurrent = (path: string) =>
+	path === "/" ? currentPath === "/" : currentPath.startsWith(path);
 ---
 
-<header
-	id="main-header"
-	class="fixed px-4 md:px-0 left-0 z-20 flex items-center md:relative top-0 h-16 w-full bg-bgColor md:bg-transparent overflow-hidden"
->	
+<header class="site-header sticky top-0 z-40 flex h-20 items-center justify-between gap-4 border-b border-color-200 bg-bgColor/95 backdrop-blur-xl">
+	<a href="/" class="group inline-flex min-w-0 items-center gap-3 no-underline" aria-label="Sam Green, home">
+		<span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-base text-sm font-bold tracking-tight text-white transition-transform group-hover:-rotate-6 dark:text-bgColor" aria-hidden="true">SG</span>
+		<span class="flex min-w-0 flex-col leading-tight">
+			<strong class="truncate text-base font-bold tracking-tight text-accent-base">Sam Green</strong>
+			<span class="truncate text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-light">Research software</span>
+		</span>
+	</a>
 
-	
-	<div class="w-full justify-between sm:flex-col">
-		<div class="flex items-center gap-x-2">
+	<nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+		{menuLinks.map((link) => (
 			<a
-				aria-label={siteConfig.title}
-				aria-current={Astro.url.pathname === "/" ? "page" : false}
-				class="group flex h-8 items-center hover:filter-none sm:relative"
-				href="/"
-			>	
-
-				<div title={siteConfig.title}>
-					<svg class="inline-block size-8 fill-current text-accent-base dark:text-accent-two drop-shadow-[0px_2.5px_2.5px_rgba(0,0,0,0.35)]">
-						<use href="/brand.svg#citrus"></use>
-					</svg>
-				</div>
-				
-				<strong class="'max-[320px]:hidden' bg-clip-text text-transparent bg-gradient-to-r from-accent-one to-accent-two hidden xs:block z-10 mb-0.5 ms-2 text-2xl group-hover:text-accent-one">
-					{siteConfig.title}
-				</strong>
-			</a>
-			<nav
-				aria-label="Main menu"
-				class="top-20 text-sm mx-auto ml-4 ml-auto hidden flex-col items-end justify-center gap-x-4 rounded-md bg-bgColor font-medium text-accent-two shadow backdrop-blur group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:flex-row sm:items-center sm:rounded-none sm:bg-transparent sm:shadow-none sm:backdrop-blur-none md:flex"
-				id="main-navigation-menu"
-			>	
-				<!--				
-				<a
-					aria-current={Astro.url.pathname === "/" ? "page" : false}
-					class="flex gap-x-1 h-8 items-center justify-center rounded-lg underline-offset-2 hover:underline"
-					href="/"
-				>	
-					<Icon
-						class="size-4 drop-shadow-[0px_1.5px_1.5px_rgba(0,0,0,0.175)]"
-						name="solar:home-2-bold"
-					/>
-					Home
-				</a>
-				<a
-					aria-current={Astro.url.pathname === "/" ? "page" : false}
-					class="flex gap-x-1 h-8 items-center justify-center rounded-lg underline-offset-2 hover:underline"
-					href="/"
-				>	
-					<Icon
-						class="size-4 drop-shadow-[0px_1.5px_1.5px_rgba(0,0,0,0.175)]"
-						name="solar:archive-bold"
-					/>
-					Blog
-				</a>
-				-->
-
-	
-				{
-					menuLinks.map((link) => (
-						<a
-							aria-current={Astro.url.pathname === link.path ? "page" : false}
-							class="underline-offset-2 hover:underline"
-							data-astro-prefetch
-							href={link.path}
-						>
-							{link.title}
-						</a>
-					))
-				}
-
-			</nav>
-			
-
-			<div class="ml-auto w-fit">
-				<div id="buttons-panel" class="top-4 md:top-8 -ml-[4.5rem] flex space-x-2">
-					<Search />
-					<ThemeToggle />
-				</div>
-			</div>	
-			
-			<mobile-button
-				aria-expanded="false"
-				aria-haspopup="menu"
-				aria-label="Open main menu"
-				class="group relative h-8 w-8 rounded-lg bg-color-100 hover:bg-accent-base/10 text-accent-base md:invisible md:hidden"
-				id="toggle-nav-menu-mobile"
-				type="button"
+				href={link.path}
+				aria-current={isCurrent(link.path) ? "page" : undefined}
+				class:list={["rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-color-100 hover:text-accent-base", isCurrent(link.path) ? "bg-color-100 text-accent-base" : "text-light"]}
 			>
-				<Icon
-					id="open-nav-menu-icon"
-					aria-hidden="true"
-					class="absolute start-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 transition-all"
-					focusable="false"
-					name="hugeicons:menu-01"
-				/>
-				<Icon
-					id="close-nav-menu-icon"
-					aria-hidden="true"
-					class="absolute start-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all"
-					focusable="false"
-					name="hugeicons:cancel-01"
-				/>
-			</mobile-button>
-		</div>
-	</div>
-</header>
+				{link.title}
+			</a>
+		))}
+	</nav>
 
-<div id="drawer" class="fixed inset-0 z-10 hidden" aria-hidden="true">
-	<div
-		id="drawer-body"
-		class="absolute inset-0 -translate-y-full transform bg-bgColor transition-all duration-300 ease-in-out"
-	>
-
-		
-		<nav
-			aria-label="Mobile navigation menu"
-			class="text-lg absolute inset-0 flex flex-col items-center justify-center gap-y-4 text-center font-medium text-accent-two"
-			id="nav-menu-mobile"
-		>
-
-			{
-				menuLinks.map((link) => (
+	<div class="flex shrink-0 items-center gap-1 text-accent-base">
+		<Search />
+		<ThemeToggle />
+		<details class="mobile-navigation relative md:hidden">
+			<summary class="flex size-9 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-color-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-one" aria-label="Open menu">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="size-5"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+			</summary>
+			<nav aria-label="Mobile navigation" class="absolute right-0 top-12 w-52 rounded-xl border border-color-200 bg-bgColor p-2 shadow-xl">
+				{menuLinks.map((link) => (
 					<a
-						aria-current={Astro.url.pathname === link.path ? "page" : false}
-						class="underline-offset-2 hover:underline"
-						data-astro-prefetch
 						href={link.path}
+						aria-current={isCurrent(link.path) ? "page" : undefined}
+						class:list={["block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-color-100", isCurrent(link.path) ? "bg-color-100 text-accent-base" : "text-light"]}
 					>
 						{link.title}
 					</a>
-				))
-			}
-		</nav>
+				))}
+			</nav>
+		</details>
 	</div>
-</div>
+</header>
 
-<script>
-	document.addEventListener("DOMContentLoaded", () => {
-		const toggleNavMenuMobileButton = document.getElementById("toggle-nav-menu-mobile");
-		const openMenuIcon = document.getElementById("open-nav-menu-icon");
-		const closeMenuIcon = document.getElementById("close-nav-menu-icon");
-		const drawer = document.getElementById("drawer");
-
-		// Check that required elements exist
-		if (!toggleNavMenuMobileButton || !openMenuIcon || !closeMenuIcon || !drawer) {
-			console.error("One or more required elements are missing in the DOM.");
-			return;
-		}
-
-		const drawerBody = document.getElementById("drawer-body");
-		if (!drawerBody) {
-			console.error("Drawer body element is missing in the DOM.");
-			return;
-		}
-
-		toggleNavMenuMobileButton.addEventListener("click", () => {
-			const isOpen = toggleNavMenuMobileButton.getAttribute("aria-expanded") === "true";
-
-			if (isOpen) {
-				// Close the menu
-				drawerBody.classList.add("opacity-0", "-translate-y-full");
-				drawerBody.classList.remove("translate-y-0");
-
-				// Hide after animation completes
-				setTimeout(() => {
-					drawer.classList.add("hidden");
-				}, 300);
-
-				// Swap icons
-				openMenuIcon.classList.add("scale-100", "opacity-100");
-				closeMenuIcon.classList.add("scale-0", "opacity-0");
-				closeMenuIcon.classList.remove("scale-100", "opacity-100");
-			} else {
-				// Show the menu
-				drawer.classList.remove("hidden");
-				drawerBody.classList.add("translate-y-0");
-				drawerBody.classList.remove("opacity-0", "-translate-y-full");
-
-				// Swap icons
-				openMenuIcon.classList.add("scale-0", "opacity-0");
-				closeMenuIcon.classList.add("scale-100", "opacity-100");
-				openMenuIcon.classList.remove("scale-100", "opacity-100");
-			}
-
-			// Update button aria state
-			toggleNavMenuMobileButton.setAttribute("aria-expanded", (!isOpen).toString());
-		});
-	});
-</script>
-
+<style>
+	.mobile-navigation summary::-webkit-details-marker { display: none; }
+</style>

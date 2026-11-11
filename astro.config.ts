@@ -68,8 +68,8 @@ export default defineConfig({
         },
       ],
       start_url: "/",
-      background_color: "#1d1f21",
-      theme_color: "#2bbc8a",
+      background_color: "#172d20",
+      theme_color: "#e9c966",
       display: "standalone",
       config: {
         insertFaviconLinks: false,
@@ -118,7 +118,7 @@ export default defineConfig({
   site: "https://greensh16.github.io",
   vite: {
     build: {
-      sourcemap: true, // Source maps generation
+      sourcemap: false,
     },
     optimizeDeps: {
       exclude: ["@resvg/resvg-js"],
