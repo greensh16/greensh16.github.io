@@ -60,6 +60,17 @@ const meta = {
 			{project.download && <p class="mt-3 text-xs text-light">Choose a macOS, Windows, or Linux build on the latest release page.</p>}
 		</header>
 
+		{project.caseStudy && (
+			<section class="mt-8 rounded-2xl border border-color-200 bg-color-100 p-6 sm:p-8" aria-labelledby="case-study-title">
+				<p class="text-xs font-bold uppercase tracking-wider text-accent-one">Case study</p>
+				<h2 id="case-study-title" class="mt-2 text-xl font-bold text-accent-base">{project.caseStudy.title}</h2>
+				<p class="mt-2 text-sm leading-relaxed text-light sm:text-base">{project.caseStudy.summary}</p>
+				<a href={project.caseStudy.url} class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-one underline underline-offset-4">
+					Read the case study <span aria-hidden="true">→</span>
+				</a>
+			</section>
+		)}
+
 		{project.screenshot && (
 			<figure class="mt-10">
 				<a href={project.screenshot.url} class="block overflow-hidden rounded-2xl border border-color-200">

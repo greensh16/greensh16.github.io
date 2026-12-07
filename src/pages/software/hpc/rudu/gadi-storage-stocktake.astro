@@ -1,0 +1,66 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	title: "Gadi storage stocktake",
+	description: "How the 21st Century Weather team uses rudu and scheduled PBS jobs to report storage usage on Gadi.",
+};
+
+const resourceTools = "https://github.com/21centuryweather/nci_resource_tools";
+const reportSite = "https://21centuryweather.github.io/nci_resource_tools";
+---
+
+<PageLayout meta={meta}>
+	<nav aria-label="Breadcrumb" class="mb-8 flex flex-wrap items-center gap-2 text-sm font-semibold text-light">
+		<a href="/software/" class="text-accent-one hover:underline hover:underline-offset-4">Software</a>
+		<span aria-hidden="true">/</span>
+		<a href="/software/hpc/" class="text-accent-one hover:underline hover:underline-offset-4">HPC &amp; Data Tools</a>
+		<span aria-hidden="true">/</span>
+		<a href="/software/hpc/rudu/" class="text-accent-one hover:underline hover:underline-offset-4">rudu</a>
+		<span aria-hidden="true">/</span>
+		<span aria-current="page">Gadi storage stocktake</span>
+	</nav>
+
+	<article data-pagefind-body>
+		<header class="rounded-[1.75rem] border border-color-200 bg-white/80 px-6 py-9 dark:bg-color-75 sm:px-10 sm:py-12">
+			<p class="text-xs font-bold uppercase tracking-wider text-accent-one">rudu case study</p>
+			<h1 class="mt-4 text-4xl font-bold tracking-tight text-accent-base sm:text-5xl">Gadi storage stocktake</h1>
+			<p class="mt-5 max-w-3xl text-base leading-relaxed text-light sm:text-lg">The 21st Century Weather research software team uses rudu to scan shared storage on NCI’s Gadi supercomputer and publish reports that help project teams see where their disk space is going.</p>
+		</header>
+
+		<section class="mt-10 max-w-3xl" aria-labelledby="problem-title">
+			<h2 id="problem-title" class="text-2xl font-bold tracking-tight text-accent-base">From a storage total to a directory report</h2>
+			<p class="mt-3 leading-relaxed text-light">A project’s storage total tells the team how much capacity is in use. To decide where to investigate or clean up, they also need to know which directories account for that usage. The stocktake collects that detail on a schedule across the Centre’s shared project storage and scratch space.</p>
+		</section>
+
+		<section class="mt-10" aria-labelledby="workflow-title">
+			<h2 id="workflow-title" class="text-2xl font-bold tracking-tight text-accent-base">How the stocktake works</h2>
+			<ol class="mt-5 grid gap-4 md:grid-cols-3">
+				<li class="rounded-2xl border border-color-200 bg-white/80 p-6 dark:bg-color-75">
+					<h3 class="font-bold text-accent-base">Schedule the scan</h3>
+					<p class="mt-2 text-sm leading-relaxed text-light">GitHub Actions submits a PBS job on Gadi every two days.</p>
+				</li>
+				<li class="rounded-2xl border border-color-200 bg-white/80 p-6 dark:bg-color-75">
+					<h3 class="font-bold text-accent-base">Measure directory usage</h3>
+					<p class="mt-2 text-sm leading-relaxed text-light">The job runs rudu to scan directories in parallel and builds separate reports for <code>/g/data</code> and <code>/scratch</code>.</p>
+				</li>
+				<li class="rounded-2xl border border-color-200 bg-white/80 p-6 dark:bg-color-75">
+					<h3 class="font-bold text-accent-base">Publish the results</h3>
+					<p class="mt-2 text-sm leading-relaxed text-light">A follow-up check publishes the HTML reports once both scans have finished.</p>
+				</li>
+			</ol>
+		</section>
+
+		<section class="mt-10 max-w-3xl" aria-labelledby="reports-title">
+			<h2 id="reports-title" class="text-2xl font-bold tracking-tight text-accent-base">What the team can see</h2>
+			<p class="mt-3 leading-relaxed text-light">The two reports show where storage is concentrated, giving teams a starting point for cleanup and capacity planning. I developed rudu and added the scheduled stocktake workflow to the Centre’s shared NCI Resource Tools project.</p>
+			<ul class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-accent-one">
+				<li><a class="underline underline-offset-4" href={`${reportSite}/gadi_gdata_stocktake.html`}>View the /g/data report</a></li>
+				<li><a class="underline underline-offset-4" href={`${reportSite}/gadi_scratch_stocktake.html`}>View the /scratch report</a></li>
+				<li><a class="underline underline-offset-4" href={resourceTools}>NCI Resource Tools on GitHub</a></li>
+			</ul>
+		</section>
+	</article>
+
+	<a href="/software/hpc/rudu/" class="mt-10 inline-flex text-sm font-semibold text-accent-one hover:underline hover:underline-offset-4">← Back to rudu</a>
+</PageLayout>

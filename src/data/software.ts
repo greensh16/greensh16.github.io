@@ -6,6 +6,7 @@ export type SoftwareProject = {
 	website?: { url: string; label: string };
 	download?: { url: string; label: string };
 	screenshot?: { url: string; alt: string; width: number; height: number; caption: string };
+	caseStudy?: { url: string; title: string; summary: string };
 	highlights: string[];
 	tags: string[];
 };
@@ -76,6 +77,11 @@ export const softwareCategories: SoftwareCategory[] = [
 				name: "rudu",
 				description: "A Rust-powered disk usage tool with parallel scanning and memory limits, designed to handle large and deep file systems.",
 				github: "https://github.com/greensh16/rudu",
+				caseStudy: {
+					url: "/software/hpc/rudu/gadi-storage-stocktake/",
+					title: "Gadi storage stocktake",
+					summary: "See how the 21st Century Weather team uses rudu to turn shared storage scans into regularly updated reports.",
+				},
 				highlights: ["Scan large directory trees in parallel.", "Keep memory use bounded during deep scans.", "Find where storage is being used on shared systems."],
 				tags: ["Rust", "CLI", "HPC"],
 			},
@@ -183,7 +189,7 @@ export const softwareCategories: SoftwareCategory[] = [
 		slug: "fun",
 		title: "Fun Projects",
 		summary: "Side projects in software, hardware, weather, and astronomy.",
-		intro: "Side projects, from a personal GitHub digest to LED displays for weather and the night sky.",
+		intro: "Side projects for discovering code, working with MicroPython boards, and displaying weather and the night sky on LEDs.",
 		projects: [
 			{
 				slug: "repo-radar",
@@ -192,6 +198,20 @@ export const softwareCategories: SoftwareCategory[] = [
 				github: "https://github.com/greensh16/repo-radar",
 				highlights: ["Find new repositories and spot projects gaining stars.", "Use feedback to tune future picks.", "Save interesting repositories with notes and export the list as Markdown."],
 				tags: ["Python", "GitHub", "Self-hosted"],
+			},
+			{
+				slug: "rupico",
+				name: "rupico",
+				description: "A Rust library, command-line tool, and desktop app for working with Raspberry Pi Pico and other MicroPython boards over USB serial.",
+				github: "https://github.com/greensh16/rupico",
+				website: { url: "https://github.com/greensh16/rupico/wiki", label: "rupico documentation" },
+				download: { url: "https://github.com/greensh16/rupico/releases/latest", label: "Download rupico" },
+				highlights: [
+					"Find a connected board and browse, upload, or download its files.",
+					"Sync project files using content hashes and flag files edited on both sides.",
+					"Run scripts and see the board’s output from the terminal or desktop app.",
+				],
+				tags: ["Rust", "MicroPython", "Hardware"],
 			},
 			{
 				slug: "climtime",
