@@ -46,17 +46,28 @@ const meta = {
 						{project.download.label} <span aria-hidden="true">↗</span>
 					</a>
 				)}
-				<a href={project.github} target="_blank" rel="noopener noreferrer" class:list={["inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors", project.download ? "border border-color-200 text-accent-base hover:bg-color-100" : "bg-accent-base text-white hover:brightness-110 dark:text-bgColor"]}>
-					View on GitHub <span aria-hidden="true">↗</span>
-				</a>
+				{project.github && (
+					<a href={project.github} target="_blank" rel="noopener noreferrer" class:list={["inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors", project.download ? "border border-color-200 text-accent-base hover:bg-color-100" : "bg-accent-base text-white hover:brightness-110 dark:text-bgColor"]}>
+						View on GitHub <span aria-hidden="true">↗</span>
+					</a>
+				)}
 				{project.website && (
-					<a href={project.website.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg border border-color-200 px-5 py-3 text-sm font-bold text-accent-base transition-colors hover:bg-color-100">
+					<a href={project.website.url} target="_blank" rel="noopener noreferrer" class:list={["inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors", project.github || project.download ? "border border-color-200 text-accent-base hover:bg-color-100" : "bg-accent-base text-white hover:brightness-110 dark:text-bgColor"]}>
 						{project.website.label} <span aria-hidden="true">↗</span>
 					</a>
 				)}
 			</div>
 			{project.download && <p class="mt-3 text-xs text-light">Choose a macOS, Windows, or Linux build on the latest release page.</p>}
 		</header>
+
+		{project.screenshot && (
+			<figure class="mt-10">
+				<a href={project.screenshot.url} class="block overflow-hidden rounded-2xl border border-color-200">
+					<img src={project.screenshot.url} alt={project.screenshot.alt} width={project.screenshot.width} height={project.screenshot.height} loading="lazy" decoding="async" class="h-auto w-full" />
+				</a>
+				<figcaption class="mt-3 text-sm text-light">{project.screenshot.caption}</figcaption>
+			</figure>
+		)}
 
 		<section class="mt-12" aria-labelledby="highlights-title">
 			<div class="mb-6 max-w-2xl">

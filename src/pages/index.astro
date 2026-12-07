@@ -5,6 +5,33 @@ import { collectionDateSort } from "@/utils/date";
 
 const recentPosts = (await getAllPosts()).sort(collectionDateSort).slice(0, 3);
 
+const recentWork = [
+	{
+		name: "Rusilo",
+		label: "December 2026 · v0.1.2",
+		description: "Read Silo simulation files from Python or Rust, assemble multiblock grids, and plot PION snapshots.",
+		url: "/software/research/rusilo/",
+	},
+	{
+		name: "HPC Dashboard",
+		label: "November 2026 · v0.9.0",
+		description: "Compare completed runs, check the Gadi queue, and launch interactive jobs and Jupyter sessions from the desktop app.",
+		url: "/software/hpc/hpc-dashboard/",
+	},
+	{
+		name: "Feilian-3D",
+		label: "Urban wind modelling",
+		description: "Predict how wind moves through a city in three dimensions using building geometry and incoming wind direction.",
+		url: "/software/research/feilian-3d/",
+	},
+	{
+		name: "TRACE / AtmosCodec",
+		label: "Atmospheric data compression",
+		description: "Explore how neural compression can reduce the storage needed for MERRA-2 atmospheric reanalysis.",
+		url: "/software/research/trace/",
+	},
+];
+
 const featuredProjects = [
 	{
 		number: "01",
@@ -41,12 +68,12 @@ const featuredProjects = [
 ];
 ---
 
-<PageLayout meta={{ title: "Home", description: "Sam Green builds open source software for climate science and research computing, and writes about code, data, and curious hardware projects." }}>
+<PageLayout meta={{ title: "Home", description: "Sam Green builds HPC tools, scientific data pipelines, and machine learning models for climate research." }}>
 	<section class="home-hero relative overflow-hidden rounded-[1.75rem] px-6 py-9 sm:px-10 sm:py-12 lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 lg:px-12 lg:py-16" aria-labelledby="home-title">
 		<div class="relative z-10 max-w-xl">
-			<p class="home-eyebrow mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em]"><span class="size-2 rounded-full bg-[#e8c65f]"></span> Software engineer · Open science</p>
+			<p class="home-eyebrow mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em]"><span class="size-2 rounded-full bg-[#e8c65f]"></span> Research Software Engineer · UNSW Sydney</p>
 			<h1 id="home-title" class="home-title max-w-[12ch] text-4xl font-bold leading-[1.08] tracking-[-0.055em] sm:text-5xl lg:text-[3.5rem]">Making complex science easier to work with.</h1>
-			<p class="home-intro mt-6 max-w-[52ch] text-base leading-relaxed sm:text-lg">Hi, I’m Sam. I build open source tools that help researchers process, analyse, and understand large scientific datasets. I also like turning small hardware ideas into useful little experiments.</p>
+			<p class="home-intro mt-6 max-w-[52ch] text-base leading-relaxed sm:text-lg">Hi, I’m Sam. I build HPC tools and scientific data pipelines for climate research at the ARC Centre of Excellence for the Weather of the 21st Century. I also develop machine learning models for urban wind and atmospheric data compression.</p>
 			<div class="mt-8 flex flex-wrap gap-3">
 				<a href="/software/" class="home-primary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5">Explore software <span aria-hidden="true">↗</span></a>
 				<a href="/publications/" class="home-secondary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors">View publications <span aria-hidden="true">→</span></a>
@@ -73,6 +100,21 @@ const featuredProjects = [
 			</div>
 			<div class="visual-note absolute bottom-0 right-0 rotate-[5deg] rounded-xl px-4 py-3 shadow-xl sm:right-1"><span class="block font-mono text-[0.6rem] uppercase tracking-[0.18em] opacity-60">Current focus</span><strong class="mt-1 block text-sm">Tools for understanding data ↗</strong></div>
 		</div>
+	</section>
+
+	<section class="mt-16 sm:mt-20" aria-labelledby="recent-work-title">
+		<h2 id="recent-work-title" class="section-title mb-7">Recent work</h2>
+		<ul class="grid gap-4 sm:grid-cols-2">
+			{recentWork.map((project) => (
+				<li>
+					<a href={project.url} class="group block h-full rounded-2xl border border-color-200 bg-white/80 p-6 transition-colors hover:border-accent-one/50 dark:bg-color-75">
+						<p class="text-xs font-semibold text-accent-one">{project.label}</p>
+						<h3 class="mt-2 flex items-start justify-between gap-4 text-lg font-bold text-accent-base"><span class="group-hover:underline group-hover:underline-offset-4">{project.name}</span><span aria-hidden="true" class="text-accent-one">→</span></h3>
+						<p class="mt-2 text-sm leading-relaxed text-light">{project.description}</p>
+					</a>
+				</li>
+			))}
+		</ul>
 	</section>
 
 	<section class="mt-16 sm:mt-20" aria-labelledby="work-title">

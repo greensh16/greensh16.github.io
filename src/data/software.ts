@@ -2,9 +2,10 @@ export type SoftwareProject = {
 	slug: string;
 	name: string;
 	description: string;
-	github: string;
+	github?: string;
 	website?: { url: string; label: string };
 	download?: { url: string; label: string };
+	screenshot?: { url: string; alt: string; width: number; height: number; caption: string };
 	highlights: string[];
 	tags: string[];
 };
@@ -27,11 +28,22 @@ export const softwareCategories: SoftwareCategory[] = [
 			{
 				slug: "hpc-dashboard",
 				name: "HPC Dashboard",
-				description: "A desktop dashboard for inspecting HPC job performance, including CPU, memory, I/O, and GPU use, with practical recommendations for future runs.",
+				description: "A desktop app for inspecting CPU, memory, I/O, and GPU use in running and completed HPC jobs. Compare runs, check Gadi queue and project usage, and launch interactive sessions.",
 				github: "https://github.com/greensh16/hpc_dashboard_public",
 				website: { url: "https://hpc-dash.au", label: "HPC Dashboard website" },
 				download: { url: "https://github.com/greensh16/hpc_dashboard_public/releases/latest", label: "Download HPC Dashboard" },
-				highlights: ["Explore resource use from HPC jobs in a desktop interface.", "Review CPU, memory, I/O, and GPU telemetry together.", "Use the results to make better resource requests for future jobs."],
+				screenshot: {
+					url: "https://hpc-dash.au/images/dashboard-summary.png",
+					alt: "HPC Dashboard showing CPU efficiency, wall time, node coverage, and resource totals for a recorded job.",
+					width: 3016,
+					height: 1894,
+					caption: "HPC Dashboard’s summary view for a recorded job.",
+				},
+				highlights: [
+					"Pin a baseline in Run Explorer and compare resource use across completed jobs.",
+					"Check queue load, PBS jobs, and project accounting on Gadi before planning the next run.",
+					"Request a PBS or Slurm interactive allocation and launch Jupyter from the app.",
+				],
 				tags: ["HPC", "Monitoring", "Desktop App"],
 			},
 			{
@@ -39,8 +51,8 @@ export const softwareCategories: SoftwareCategory[] = [
 				name: "logger-rs",
 				description: "A Rust telemetry collector that samples job resource use and writes it to NDJSON for analysis in HPC Dashboard.",
 				github: "https://github.com/greensh16/logger-rs",
-				website: { url: "https://hpc-dash.au", label: "HPC Dashboard website" },
-				highlights: ["Collect resource measurements while an HPC job runs.", "Write compact NDJSON records for later analysis.", "Provide the telemetry used by HPC Dashboard."],
+				website: { url: "https://hpc-dash.au/logger-rs/", label: "logger-rs website" },
+				highlights: ["Collect resource measurements on each node and merge the summaries for the whole job.", "Use the collector on PBS/Gadi or Slurm/Setonix, where job telemetry has been tested. Available metrics vary by system.", "Write compact NDJSON records to shared storage for HPC Dashboard to read."],
 				tags: ["Rust", "HPC", "Telemetry"],
 			},
 			{
@@ -67,21 +79,47 @@ export const softwareCategories: SoftwareCategory[] = [
 				highlights: ["Scan large directory trees in parallel.", "Keep memory use bounded during deep scans.", "Find where storage is being used on shared systems."],
 				tags: ["Rust", "CLI", "HPC"],
 			},
+			{
+				slug: "xray-cs",
+				name: "xray-cs",
+				description: "A Rust linter that catches performance and resource configuration problems in scientific Python workflows on HPC systems.",
+				github: "https://github.com/greensh16/xray-cs",
+				website: { url: "https://github.com/greensh16/xray-cs/wiki", label: "xray-cs documentation" },
+				highlights: ["Check Python scripts and Jupyter notebooks for pitfalls in xarray, Dask, NumPy, and scientific I/O.", "Check PBS or Slurm resource requests alongside the Python code they launch.", "Run the standalone binary on a cluster without loading a Python environment."],
+				tags: ["Rust", "Python", "HPC"],
+			},
 		],
 	},
 	{
 		slug: "research",
 		title: "Research Software",
 		summary: "Models, analysis libraries, and reusable tools for scientific research.",
-		intro: "Open source models and analysis tools for atmospheric science, simulation data, and reproducible research.",
+		intro: "Models and analysis tools for atmospheric science, simulation data, and reproducible research.",
 		projects: [
 			{
 				slug: "feilian-3d",
 				name: "Feilian-3D",
-				description: "A 3D U-Net for predicting wind speed fields, with distributed training, physics-informed loss functions, and support for AMD GPUs on HPC systems.",
-				github: "https://github.com/greensh16/feilian-3d",
-				highlights: ["Predict three-dimensional wind speed fields from building layouts.", "Train with a 3D U-Net and physics-informed loss functions.", "Run distributed experiments with Slurm and AMD GPUs."],
+				description: "A deep learning model that predicts three-dimensional urban wind fields from building geometry and the direction of incoming wind.",
+				website: { url: "https://doi.org/10.5281/zenodo.18252581", label: "Archived release on Zenodo" },
+				highlights: ["Use a 3D U-Net as a surrogate for computational fluid dynamics simulations of urban airflow.", "Condition predictions on wind direction with feature-wise linear modulation (FiLM).", "Train across multiple GPUs with PyTorch’s distributed data parallel training."],
 				tags: ["Python", "Deep Learning", "Slurm", "HPC"],
+			},
+			{
+				slug: "rusilo",
+				name: "Rusilo",
+				description: "A Rust library, Python package, and command-line tool for reading LLNL Silo simulation files, including PION snapshots.",
+				github: "https://github.com/greensh16/rusilo",
+				website: { url: "https://www.sgreen.au/rusilo/", label: "Rusilo documentation" },
+				highlights: ["Read Silo files from Python, Rust, or the command line.", "Assemble multiblock grids and extract slices from simulation data.", "Plot snapshots from the PION simulation code."],
+				tags: ["Rust", "Python", "Simulation"],
+			},
+			{
+				slug: "trace",
+				name: "TRACE / AtmosCodec",
+				description: "Research on compressing MERRA-2 atmospheric reanalysis with a neural codec built for the data’s native global grid.",
+				website: { url: "https://forum.access-hive.org.au/t/samuel-green-trace-transformer-reanalysis-atmospheric-compression-engine-for-merra2/6642", label: "Read the ACCESS Hive workshop abstract" },
+				highlights: ["TRACE stands for Transformer Reanalysis Atmospheric Compression Engine.", "A Swin Transformer encodes relationships across both space and atmospheric variables.", "A learned entropy model helps pack the encoded data into a smaller representation."],
+				tags: ["Climate", "Compression", "Deep Learning"],
 			},
 			{
 				slug: "sea-breeze",
@@ -144,9 +182,17 @@ export const softwareCategories: SoftwareCategory[] = [
 	{
 		slug: "fun",
 		title: "Fun Projects",
-		summary: "Small hardware experiments that make science playful and visible.",
-		intro: "Curiosity driven builds with microcontrollers, LED matrices, weather, and the night sky.",
+		summary: "Side projects in software, hardware, weather, and astronomy.",
+		intro: "Side projects, from a personal GitHub digest to LED displays for weather and the night sky.",
 		projects: [
+			{
+				slug: "repo-radar",
+				name: "repo-radar",
+				description: "A self-hosted nightly digest for discovering GitHub repositories in areas you care about.",
+				github: "https://github.com/greensh16/repo-radar",
+				highlights: ["Find new repositories and spot projects gaining stars.", "Use feedback to tune future picks.", "Save interesting repositories with notes and export the list as Markdown."],
+				tags: ["Python", "GitHub", "Self-hosted"],
+			},
 			{
 				slug: "climtime",
 				name: "ClimTime",
