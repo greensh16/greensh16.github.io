@@ -9,34 +9,39 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-	<header class="mb-12 max-w-3xl">
-		<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-one">Portfolio / Software</p>
-		<h1 class="text-4xl font-bold tracking-tight text-accent-base sm:text-5xl">Software & projects.</h1>
-		<p class="mt-5 text-base leading-relaxed text-light sm:text-lg">Explore the work by area. From scientific computing on clusters to research tools and small experiments, each collection has its own story.</p>
+	<header class="mb-10 max-w-3xl">
+		<p class="mb-3 font-mono text-xs uppercase tracking-[0.12em] text-accent-one">Portfolio / Software</p>
+		<h1 class="text-4xl font-normal tracking-[-0.025em] text-accent-base sm:text-6xl">Software & projects.</h1>
+		<p class="mt-5 text-base leading-relaxed text-light sm:text-lg">Three piles: things that make HPC less painful, research code, and things with LEDs.</p>
 	</header>
 
-	<nav aria-label="Software categories">
-		<ul class="grid gap-4 md:grid-cols-3">
-			{softwareCategories.map((category, index) => (
-				<li>
-					<a href={`/software/${category.slug}/`} class="group flex h-full min-h-[310px] flex-col rounded-2xl border border-color-200 bg-white/80 p-6 transition-all hover:-translate-y-1 hover:border-accent-one/50 hover:shadow-xl dark:bg-color-75">
-						<span class="flex items-start justify-between gap-3">
-							<span class="font-mono text-xs font-semibold text-accent-one">{String(index + 1).padStart(2, "0")} / 03</span>
-							<span aria-hidden="true" class="flex size-10 items-center justify-center rounded-xl bg-accent-one/10 text-lg text-accent-one transition-transform group-hover:translate-x-1">↗</span>
-						</span>
-						<span class="mt-auto block pt-14">
-							<span class="block text-2xl font-bold tracking-tight text-accent-base">{category.title}</span>
-							<span class="mt-3 block text-sm leading-relaxed text-light">{category.summary}</span>
-						</span>
-						<span class="mt-6 block border-t border-color-200 pt-4 font-mono text-xs font-semibold uppercase tracking-wider text-accent-one">{category.projects.length} projects</span>
-					</a>
-				</li>
-			))}
-		</ul>
+	<nav aria-label="Jump to a section" class="mb-4 flex flex-wrap gap-x-6 gap-y-2 border-y border-color-300 py-4 font-mono text-xs uppercase tracking-[0.06em]">
+		{softwareCategories.map((category) => (
+			<a href={`#${category.slug}`} class="text-accent-base hover:text-accent-one">{category.title} <span class="text-light">{category.projects.length}</span></a>
+		))}
 	</nav>
 
-	<div class="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-color-200 pt-6 text-sm text-light">
-		<p>Browse the projects above, or explore my public repositories on GitHub.</p>
-		<a href="https://github.com/greensh16" target="_blank" rel="me noreferrer" class="font-semibold text-accent-one hover:underline hover:underline-offset-4">GitHub ↗</a>
-	</div>
+	{softwareCategories.map((category) => (
+		<section id={category.slug} class="scroll-mt-24 py-10" aria-labelledby={`${category.slug}-title`}>
+			<div class="mb-5 flex flex-wrap items-baseline justify-between gap-4">
+				<div>
+					<h2 id={`${category.slug}-title`} class="text-3xl font-normal tracking-[-0.02em] text-accent-base sm:text-4xl">{category.title}</h2>
+					<p class="mt-2 max-w-2xl text-base leading-relaxed text-light">{category.summary}</p>
+				</div>
+				<a href={`/software/${category.slug}/`} class="font-mono text-xs uppercase tracking-[0.06em] text-accent-base underline underline-offset-4 hover:text-accent-one">More on {category.title} →</a>
+			</div>
+			<ul class="border-t border-accent-base">
+				{category.projects.map((project) => (
+					<li class="grid gap-x-6 gap-y-1 border-b border-color-300 py-5 sm:grid-cols-[minmax(0,3fr)_minmax(0,6fr)] lg:grid-cols-[minmax(0,3fr)_minmax(0,6fr)_minmax(0,2fr)] sm:items-baseline">
+						<a href={`/software/${category.slug}/${project.slug}/`} class="text-2xl tracking-tight text-accent-base hover:text-accent-one">{project.name}</a>
+						<p class="text-base leading-relaxed text-light">{project.description}</p>
+						<span class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.06em] lg:justify-end">
+							{project.docs && <a href={project.docs} class="text-accent-one hover:underline">Docs</a>}
+							{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" class="text-accent-base hover:text-accent-one hover:underline">GitHub ↗</a>}
+						</span>
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
 </PageLayout>

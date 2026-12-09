@@ -20,7 +20,7 @@ So ClimTime became a simple idea:
 ## From numbers to texture
 The heart of ClimTime is a mapping from a few weather signals into light:
 
-- **Temperature → color (HSV hue ramp)**
+- **Temperature → colour (HSV hue ramp)**
   - I clamp temperature to a sensible range (about **−10°C to 40°C**).
   - Hot hours trend toward **red**; cold hours trend toward **blue**.
   - Implementation detail: a hue value from `0.0` (red) to ~`0.66` (blue), converted via a tiny `hsv_to_rgb()`.

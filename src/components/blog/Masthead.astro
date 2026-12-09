@@ -1,9 +1,8 @@
 ---
 import { Image } from "astro:assets";
-import { type CollectionEntry, getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import FormattedDate from "@/components/FormattedDate.astro";
 import { Icon } from "astro-icon/components";
-import Badge from '@/components/Badge.astro';
 import Separator from "../Separator.astro";
 
 interface Props {
@@ -23,33 +22,9 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 	month: "long",
 };
 
-const postSeries = content.data.seriesId
-    ? await getCollection("series")
-          .then(series => series.find(s => s.id === content.data.seriesId))
-          .catch(err => {
-            console.error("Failed to find series:", err);
-            return null;
-          })
-    : null;
 ---
 
-<div class="md:sticky md:top-8 md:z-10 flex items-end">
-	{
-		postSeries ? (
-			<button
-				id="toggle-panel"
-				class="hidden md:flex mr-2 h-8 w-8 items-center bg-accent-base/10 flex-shrink-0 justify-center rounded-lg text-accent-base hover:brightness-110"
-				aria-label="Toggle Series Panel"
-				aria-controls="series-panel"
-			>
-				{/*
-				<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="hugeicons:sidebar-left" />
-				*/}
-				<Icon aria-hidden="true" class="flex-shrink-0 h-6 w-6" focusable="false" name="solar:notes-bold" />
-			</button>
-		) : null 
-	}
-
+<div class="flex items-start">
 	{
 		!!(content.rendered?.metadata?.headings as unknown[] | undefined)?.length && (
 			<button
@@ -63,7 +38,7 @@ const postSeries = content.data.seriesId
 	}
 
 	<h1 
-		class="title ml-2 md:sticky md:top-4 md:z-20 line-clamp-none md:line-clamp-1 md:max-w-[calc(100%-10rem)]"
+		class="ml-2 text-3xl font-normal leading-tight tracking-[-0.02em] text-accent-base sm:text-5xl"
 		title={content.data.title}
 		data-pagefind-body
 	>
@@ -116,42 +91,12 @@ const postSeries = content.data.seriesId
 	{content.data.description}
 </p>
 
-<div class="mt-4 flex flex-wrap items-center gap-2 mx-1">
-	{/* Tags */}
-	{
-		content.data.tags?.length ? (
-			<Icon aria-hidden="true" class="flex-shrink-0 inline-block h-6 w-6 text-accent-base" focusable="false" name="solar:tag-line-duotone" />	
-			<>
-				{content.data.tags.map((tag) => (
-					<a aria-label={`View all posts with the tag: ${tag}`} href={`/tags/${tag}`}>
-						<Badge variant="accent-two" title={tag} />
-					</a>
-				))}
-			</>
-		) : (
-			<Icon aria-hidden="true" class="flex-shrink-0 inline-block h-6 w-6 text-lightest" focusable="false" name="solar:tag-line-duotone" />
-			<span class="text-sm text-lightest">No tags</span>
-		)
-	}
-
-	{/* Series */}
-	{
-		postSeries ? (
-			<div class="flex items-center gap-2">
-				<Icon aria-hidden="true" class="flex-shrink-0 inline-block h-6 w-6 text-accent-base" focusable="false" name="solar:notes-line-duotone" />
-				<a 
-					aria-label={`About ${postSeries.data.title} series`} 
-					href={`/series/${postSeries.id}`}
-					class="flex items-center gap-2 flex-wrap"
-				>
-					<Badge variant="accent-base" showHash={false} title={postSeries.data.title} />
-				</a>
-			</div>	
-		) : (
-			<div class="flex items-center gap-2">
-				<Icon aria-hidden="true" class="flex-shrink-0 inline-block h-6 w-6 text-lightest" focusable="false" name="solar:notes-line-duotone" />
-				<span class="text-sm text-lightest">Not in series</span>
-			</div>
-		)
-	}
-</div>
+{
+	content.data.tags?.length ? (
+		<ul class="mx-2 mt-4 flex flex-wrap gap-2" aria-label="Tags">
+			{content.data.tags.map((tag) => (
+				<li class="border border-color-300 px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.04em] text-light">{tag}</li>
+			))}
+		</ul>
+	) : null
+}

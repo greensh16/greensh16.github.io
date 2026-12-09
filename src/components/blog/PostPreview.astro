@@ -35,7 +35,7 @@ const { as: Tag = "div", post, withDesc = false } = Astro.props;
 	) : (
 		<>
 			<FormattedDate 
-				class="text-sm shrink-0 text-lighter" 
+				class="shrink-0 font-mono text-xs uppercase tracking-[0.06em] text-accent-one" 
 				date={post.data.publishDate}
 				dateTimeOptions={{
 					// hour: "2-digit",
@@ -45,12 +45,12 @@ const { as: Tag = "div", post, withDesc = false } = Astro.props;
 					day: "2-digit",
 				}}
 			/>
-			<Tag class="citrus-link font-medium text-accent-base mt-2.5">
+			<Tag class="citrus-link mt-1.5 text-2xl font-normal leading-snug text-accent-base">
 				<a data-astro-prefetch href={`/posts/${post.id}/`}>
 					{post.data.title}
 				</a>
 			</Tag>
-			<p class="mt-0.5 line-clamp-2">{post.data.description}</p>
+			<p class="mt-1 line-clamp-2 text-light">{post.data.description}</p>
 		</>
 	)}
 </div>

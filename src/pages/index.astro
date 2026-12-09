@@ -5,165 +5,127 @@ import { collectionDateSort } from "@/utils/date";
 
 const recentPosts = (await getAllPosts()).sort(collectionDateSort).slice(0, 3);
 
-const recentWork = [
-	{
-		name: "Rusilo",
-		label: "December 2026 · v0.1.2",
-		description: "Read Silo simulation files from Python or Rust, assemble multiblock grids, and plot PION snapshots.",
-		url: "/software/research/rusilo/",
-	},
+const onTheBench = {
+	text: "Rusilo v0.1.2 shipped in December. Read Silo simulation files from Python or Rust.",
+	url: "/software/research/rusilo/",
+};
+
+const work = [
 	{
 		name: "HPC Dashboard",
-		label: "November 2026 · v0.9.0",
-		description: "Compare completed runs, check the Gadi queue, and launch interactive jobs and Jupyter sessions from the desktop app.",
+		description: "I wanted to stop guessing how much memory to ask for. This shows what a job really used across CPU, memory, I/O and GPU, so the next request is based on the last run.",
+		tag: "HPC · v0.9.0",
 		url: "/software/hpc/hpc-dashboard/",
 	},
 	{
+		name: "Rusilo",
+		description: "Read Silo simulation files from Python or Rust, assemble multiblock grids, and plot PION snapshots.",
+		tag: "Rust · Python",
+		url: "/software/research/rusilo/",
+	},
+	{
 		name: "Feilian-3D",
-		label: "Urban wind modelling",
 		description: "Predict how wind moves through a city in three dimensions using building geometry and incoming wind direction.",
+		tag: "ML · Urban wind",
 		url: "/software/research/feilian-3d/",
 	},
 	{
 		name: "TRACE / AtmosCodec",
-		label: "Atmospheric data compression",
 		description: "Explore how neural compression can reduce the storage needed for MERRA-2 atmospheric reanalysis.",
+		tag: "ML · Data",
 		url: "/software/research/trace/",
 	},
-];
-
-const featuredProjects = [
 	{
-		number: "01",
-		category: "Job insights",
-		name: "HPC Dashboard",
-		description: "See what an HPC job actually used across CPU, memory, I/O, and GPU resources, then plan the next run with better evidence.",
-		tags: ["HPC", "Monitoring"],
-		url: "/software/hpc/hpc-dashboard/",
-	},
-	{
-		number: "02",
-		category: "Resource telemetry",
-		name: "logger-rs",
-		description: "Collect job resource data on the cluster and write it to a format that HPC Dashboard can analyse.",
-		tags: ["Rust", "HPC"],
-		url: "/software/hpc/logger-rs/",
-	},
-	{
-		number: "03",
-		category: "Storage tools",
 		name: "rudu",
-		description: "Find where disk space is going with parallel scanning that stays within memory limits on large file systems.",
-		tags: ["Rust", "CLI"],
+		description: "du was too slow on shared project storage, so I wrote a parallel one in Rust that won’t blow its own memory limit. It now runs every two days across the Centre’s Gadi storage.",
+		tag: "Rust · CLI",
 		url: "/software/hpc/rudu/",
 	},
 	{
-		number: "04",
-		category: "Distributed analysis",
-		name: "dask_setup",
-		description: "Get Dask workloads running on HPC systems with less setup and more focus on the analysis.",
-		tags: ["Python", "Dask"],
-		url: "/software/hpc/dask-setup/",
+		name: "logger-rs",
+		description: "The other half of HPC Dashboard: a small Rust collector that sits inside your job and records what it uses.",
+		tag: "Rust · HPC",
+		url: "/software/hpc/logger-rs/",
 	},
 ];
+
+const monthYear = new Intl.DateTimeFormat("en-AU", { month: "short", year: "numeric" });
 ---
 
 <PageLayout meta={{ title: "Home", description: "Sam Green builds HPC tools, scientific data pipelines, and machine learning models for climate research." }}>
-	<section class="home-hero relative overflow-hidden rounded-[1.75rem] px-6 py-9 sm:px-10 sm:py-12 lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 lg:px-12 lg:py-16" aria-labelledby="home-title">
-		<div class="relative z-10 max-w-xl">
-			<p class="home-eyebrow mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em]"><span class="size-2 rounded-full bg-[#e8c65f]"></span> Research Software Engineer · UNSW Sydney</p>
-			<h1 id="home-title" class="home-title max-w-[12ch] text-4xl font-bold leading-[1.08] tracking-[-0.055em] sm:text-5xl lg:text-[3.5rem]">Making complex science easier to work with.</h1>
-			<p class="home-intro mt-6 max-w-[52ch] text-base leading-relaxed sm:text-lg">Hi, I’m Sam. I build HPC tools and scientific data pipelines for climate research at the ARC Centre of Excellence for the Weather of the 21st Century. I also develop machine learning models for urban wind and atmospheric data compression.</p>
-			<div class="mt-8 flex flex-wrap gap-3">
-				<a href="/software/" class="home-primary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5">Explore software <span aria-hidden="true">↗</span></a>
-				<a href="/publications/" class="home-secondary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-colors">View publications <span aria-hidden="true">→</span></a>
-			</div>
+	<section class="grid gap-10 border-b border-color-300 pb-14 sm:pt-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12" aria-labelledby="home-title">
+		<div>
+			<p class="kicker mb-6">Research Software Engineer — UNSW Sydney</p>
+			<h1 id="home-title" class="text-[2.75rem] font-normal leading-[1.04] tracking-[-0.025em] text-accent-base sm:text-6xl lg:text-[4.25rem]">I build the tools I wish I’d had <em class="text-accent-one">when I was doing research.</em></h1>
+			<p class="mt-8 max-w-[34em] text-lg leading-relaxed text-textColor sm:text-xl">Hi, I’m Sam. I started out in astrophysics, simulating shock waves around massive stars, and these days I write software for climate researchers at the ARC Centre of Excellence for the Weather of the 21st Century. Mostly that means tools for Gadi: working out what a job actually used, where the disk space went, and how to get Dask running without a fight. On the side I train models that predict wind through cities, and I put weather on LED matrices.</p>
+			<a href="/about/" class="section-link mt-6 inline-block">More about me →</a>
 		</div>
 
-		<div class="home-visual relative mt-12 min-h-[285px] sm:min-h-[350px] lg:mt-0" aria-hidden="true">
-			<div class="visual-orbit orbit-one"></div>
-			<div class="visual-orbit orbit-two"></div>
-			<div class="visual-panel absolute inset-x-2 top-5 rotate-[-4deg] rounded-2xl p-5 shadow-2xl sm:inset-x-8 sm:top-6">
-				<div class="flex items-center justify-between border-b border-white/10 pb-4">
-					<div class="flex items-center gap-2"><span class="size-2 rounded-full bg-[#f0d276]"></span><span class="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-white/70">Research / data</span></div>
-					<div class="flex gap-1.5"><span class="size-1.5 rounded-full bg-white/20"></span><span class="size-1.5 rounded-full bg-white/20"></span><span class="size-1.5 rounded-full bg-white/20"></span></div>
-				</div>
-				<div class="mt-5 flex items-start justify-between gap-4"><div><p class="font-mono text-[0.62rem] uppercase tracking-widest text-white/45">Signal / sample 01</p><p class="mt-1 text-xl font-semibold text-white">Patterns in motion</p></div><span class="rounded-full border border-[#efd16f]/30 bg-[#efd16f]/10 px-2.5 py-1 font-mono text-[0.6rem] text-[#f7df8d]">LIVE DATA</span></div>
-				<svg viewBox="0 0 420 150" class="mt-5 w-full" role="presentation" preserveAspectRatio="none">
-					<defs><linearGradient id="signal-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9c960" stop-opacity=".35"/><stop offset="1" stop-color="#e9c960" stop-opacity="0"/></linearGradient></defs>
-					<path d="M0 24H420M0 64H420M0 104H420M0 144H420M42 0V150M126 0V150M210 0V150M294 0V150M378 0V150" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
-					<path d="M0 111 C28 110 35 73 60 76 S92 126 119 100 S150 36 180 57 S206 105 239 77 S270 24 300 54 S331 111 358 72 S391 51 420 31 L420 150H0Z" fill="url(#signal-fill)"/>
-					<path d="M0 111 C28 110 35 73 60 76 S92 126 119 100 S150 36 180 57 S206 105 239 77 S270 24 300 54 S331 111 358 72 S391 51 420 31" fill="none" stroke="#f0d276" stroke-width="3" stroke-linecap="round"/>
-					<circle cx="300" cy="54" r="6" fill="#f0d276" stroke="#29432c" stroke-width="3"/>
-				</svg>
-				<div class="mt-1 flex justify-between font-mono text-[0.6rem] uppercase tracking-widest text-white/40"><span>Observation</span><span>Analysis</span><span>Insight</span></div>
+		<aside class="flex flex-col gap-5 border-color-300 lg:border-l lg:pl-7" aria-label="Currently">
+			<svg viewBox="0 0 280 180" class="hidden w-full max-w-xs text-accent-base lg:block" aria-hidden="true">
+				<g fill="none" stroke="currentColor" stroke-width="0.9">
+					<path d="M20 120 C60 60 140 40 200 70 S270 140 240 160 S120 170 60 155 S0 150 20 120Z" />
+					<path d="M45 118 C78 75 140 62 188 84 S245 135 222 148 S125 156 75 145 S30 140 45 118Z" />
+					<path d="M72 116 C98 90 140 82 176 98 S220 130 202 138 S130 142 92 135 S60 130 72 116Z" />
+					<path d="M100 114 C118 102 145 98 166 108 S192 124 180 128 S136 130 112 126 S92 122 100 114Z" />
+				</g>
+				<circle cx="142" cy="116" r="3.5" class="fill-accent-one" />
+			</svg>
+			<p class="hidden font-mono text-[0.7rem] tracking-[0.06em] text-light lg:block">FIG. 1 — Contours, not a forecast.</p>
+			<div class="border-t border-color-300 pt-4">
+				<p class="kicker mb-2">On the bench</p>
+				<a href={onTheBench.url} class="text-base leading-relaxed text-textColor hover:text-accent-one">{onTheBench.text} <span aria-hidden="true">→</span></a>
 			</div>
-			<div class="visual-note absolute bottom-0 right-0 rotate-[5deg] rounded-xl px-4 py-3 shadow-xl sm:right-1"><span class="block font-mono text-[0.6rem] uppercase tracking-[0.18em] opacity-60">Current focus</span><strong class="mt-1 block text-sm">Tools for understanding data ↗</strong></div>
-		</div>
+		</aside>
 	</section>
 
-	<section class="mt-16 sm:mt-20" aria-labelledby="recent-work-title">
-		<h2 id="recent-work-title" class="section-title mb-7">Recent work</h2>
-		<ul class="grid gap-4 sm:grid-cols-2">
-			{recentWork.map((project) => (
-				<li>
-					<a href={project.url} class="group block h-full rounded-2xl border border-color-200 bg-white/80 p-6 transition-colors hover:border-accent-one/50 dark:bg-color-75">
-						<p class="text-xs font-semibold text-accent-one">{project.label}</p>
-						<h3 class="mt-2 flex items-start justify-between gap-4 text-lg font-bold text-accent-base"><span class="group-hover:underline group-hover:underline-offset-4">{project.name}</span><span aria-hidden="true" class="text-accent-one">→</span></h3>
-						<p class="mt-2 text-sm leading-relaxed text-light">{project.description}</p>
+	<section class="py-14" aria-labelledby="work-title">
+		<div class="mb-7 flex flex-wrap items-baseline justify-between gap-4">
+			<h2 id="work-title" class="section-title">Index of work</h2>
+			<a href="/software/" class="section-link">All software →</a>
+		</div>
+		<ol class="border-t border-accent-base">
+			{work.map((project, index) => (
+				<li class="border-b border-color-300">
+					<a href={project.url} class="group grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[2.5rem_minmax(0,3fr)_minmax(0,6fr)] lg:grid-cols-[2.5rem_minmax(0,3fr)_minmax(0,6fr)_minmax(0,2fr)] sm:items-baseline">
+						<span class="font-mono text-xs text-accent-one">{String(index + 1).padStart(2, "0")}</span>
+						<span class="text-2xl tracking-tight text-accent-base group-hover:text-accent-one">{project.name}</span>
+						<span class="text-base leading-relaxed text-light">{project.description}</span>
+						<span class="hidden text-right font-mono text-[0.7rem] uppercase tracking-[0.06em] text-light lg:block">{project.tag}</span>
+					</a>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<section class="grid gap-8 pb-14 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12" aria-labelledby="writing-title">
+		<div>
+			<h2 id="writing-title" class="section-title">Notes from the workbench</h2>
+			<p class="mt-4 text-base italic leading-relaxed text-light">Software and science, plus the occasional tiny machine with blinking lights.</p>
+			<a href="/posts/" class="section-link mt-5 inline-block">All posts →</a>
+		</div>
+		<ul>
+			{recentPosts.map((post) => (
+				<li class="border-b border-color-300 first:border-t lg:first:border-t-0">
+					<a href={`/posts/${post.id}/`} class="group flex flex-col gap-1.5 py-5">
+						<span class="font-mono text-xs uppercase tracking-[0.06em] text-accent-one">{monthYear.format(post.data.publishDate)}</span>
+						<span class="text-2xl leading-snug text-accent-base group-hover:text-accent-one">{post.data.title}</span>
+						<span class="text-base leading-relaxed text-light">{post.data.description}</span>
 					</a>
 				</li>
 			))}
 		</ul>
 	</section>
 
-	<section class="mt-16 sm:mt-20" aria-labelledby="work-title">
-		<div class="mb-7 flex flex-wrap items-end justify-between gap-4">
-			<div><p class="section-kicker">01 / Work</p><h2 id="work-title" class="section-title mt-2">Selected projects</h2><p class="mt-2 max-w-2xl text-sm leading-relaxed text-light sm:text-base">Practical tools for understanding HPC jobs, running distributed work, and managing storage.</p></div>
-			<a href="/software/" class="section-link">All software <span aria-hidden="true">↗</span></a>
-		</div>
-		<div class="grid gap-4 md:grid-cols-2">
-			{featuredProjects.map((project) => (
-				<article class="project-card group flex min-h-[295px] flex-col rounded-2xl border border-color-200 bg-white/80 p-6 transition-all hover:-translate-y-1 hover:border-accent-one/40 hover:shadow-xl dark:bg-color-75">
-					<div class="flex items-center justify-between"><span class="font-mono text-xs font-semibold text-accent-one">{project.number}</span><span class="text-xs font-semibold uppercase tracking-[0.12em] text-light">{project.category}</span></div>
-					<div class="mt-12 flex-1"><h3 class="text-xl font-bold tracking-tight text-accent-base"><a class="after:absolute after:inset-0" href={project.url} {...(project.url.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{project.name} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">↗</span></a></h3><p class="mt-3 text-sm leading-relaxed text-light">{project.description}</p></div>
-				<div class="mt-6 flex flex-wrap gap-2">{project.tags.map((tag) => <span class="rounded-full bg-color-100 px-2.5 py-1 text-[0.7rem] font-semibold text-accent-base">{tag}</span>)}</div>
-				</article>
-			))}
-		</div>
+	<section class="flex flex-col gap-6 pb-4 pt-14 sm:flex-row sm:items-center sm:justify-between" aria-labelledby="research-title">
+		<h2 id="research-title" class="max-w-[22em] text-3xl font-normal italic leading-snug text-accent-base">The papers. Bow shocks, land-surface fluxes, climate risk, and the software releases that go with them.</h2>
+		<a href="/publications/" class="inline-flex min-h-12 shrink-0 items-center self-start border border-accent-base px-6 font-mono text-xs uppercase tracking-[0.08em] text-accent-base transition-colors hover:bg-accent-base hover:text-bgColor sm:self-auto">Publications →</a>
 	</section>
-
-	<section class="mt-16 grid gap-10 border-t border-color-200 pt-14 sm:mt-20 lg:grid-cols-[0.9fr_1.1fr]" aria-labelledby="writing-title">
-		<div><p class="section-kicker">02 / Ideas</p><h2 id="writing-title" class="section-title mt-2">Notes from the workbench</h2><p class="mt-4 max-w-md text-sm leading-relaxed text-light sm:text-base">Thoughts on software and science, plus the occasional tiny machine with blinking lights.</p><a href="/posts/" class="section-link mt-6 inline-flex">Read all posts <span aria-hidden="true">↗</span></a></div>
-		<ul class="divide-y divide-color-200 border-y border-color-200">
-			{recentPosts.map((post) => (
-				<li><a href={`/posts/${post.id}/`} class="group block py-5"><span class="text-xs font-semibold uppercase tracking-widest text-accent-one">{new Intl.DateTimeFormat("en-AU", { month: "short", year: "numeric" }).format(post.data.publishDate)}</span><span class="mt-1.5 flex items-start justify-between gap-4 text-lg font-semibold leading-snug text-accent-base"><span class="group-hover:underline group-hover:underline-offset-4">{post.data.title}</span><span aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-1">↗</span></span><span class="mt-1 block text-sm leading-relaxed text-light">{post.data.description}</span></a></li>
-			))}
-		</ul>
-	</section>
-
-	<section class="home-cta mt-16 flex flex-col gap-6 rounded-2xl px-7 py-8 sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:px-10" aria-labelledby="research-title"><div><p class="text-xs font-bold uppercase tracking-[0.2em] opacity-70">03 / Research</p><h2 id="research-title" class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">The science behind the software.</h2><p class="mt-2 max-w-xl text-sm leading-relaxed opacity-80 sm:text-base">Explore my journal articles, preprints, and software releases.</p></div><a href="/publications/" class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#223d29] transition-transform hover:-translate-y-0.5 sm:self-auto">Browse publications <span aria-hidden="true">↗</span></a></section>
 </PageLayout>
 
 <style>
-	.home-hero { background: radial-gradient(circle at 78% 22%, #486744 0, transparent 42%), linear-gradient(125deg, #172f23 0%, #254734 54%, #11291f 100%); color: #fff; }
-	.home-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 52px 52px; opacity: .035; pointer-events: none; }
-	.home-eyebrow { color: #f4dc89; }
-	.home-intro { color: #e5ebdc; }
-	.home-primary { background: #f0d276; color: #193222; }
-	.home-primary:hover { background: #f8e6a8; }
-	.home-secondary { color: #fff; border: 1px solid #ffffff55; }
-	.home-secondary:hover { background: #ffffff17; }
-	.home-visual { isolation: isolate; }
-	.visual-orbit { position: absolute; left: 50%; top: 48%; border: 1px solid #f0d27622; border-radius: 50%; transform: translate(-50%, -50%); }
-	.orbit-one { width: 105%; aspect-ratio: 1; }
-	.orbit-two { width: 135%; aspect-ratio: 1; }
-	.visual-panel { background: linear-gradient(145deg, #284b35, #142e23); border: 1px solid #f7df8d30; }
-	.visual-note { background: #f9edbd; color: #223d29; }
-	.section-kicker { color: hsl(var(--theme-accent-one)); font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-	.section-title { color: hsl(var(--theme-accent-base)); font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.2; }
-	.section-link { align-items: center; gap: .35rem; color: hsl(var(--theme-accent-one)); font-size: .875rem; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
-	.project-card { position: relative; }
-	.home-cta { background: #244632; color: #fff; }
-	@media (prefers-reduced-motion: reduce) { .project-card, .home-primary, .home-cta a { transition: none; } }
+	.kicker { color: hsl(var(--theme-accent-one)); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+	.section-title { color: hsl(var(--theme-accent-base)); font-size: clamp(1.9rem, 3.5vw, 2.5rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
+	.section-link { color: hsl(var(--theme-accent-base)); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 4px; }
+	.section-link:hover { color: hsl(var(--theme-accent-one)); }
 </style>

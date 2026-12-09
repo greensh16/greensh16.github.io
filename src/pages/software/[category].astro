@@ -39,56 +39,56 @@ const meta = {
 
 	{isHpc ? (
 		<>
-			<header class="relative mb-12 overflow-hidden rounded-[1.75rem] bg-[#203b2b] px-6 py-10 text-white sm:px-10 sm:py-14 lg:grid lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-12">
+			<header class="relative mb-12 overflow-hidden bg-[#1B1A17] px-6 py-10 text-white sm:px-10 sm:py-14 lg:grid lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-12">
 				<div class="relative z-10 max-w-2xl">
-					<p class="text-xs font-bold uppercase tracking-[0.2em] text-[#f0d276]">HPC & Data Tools / Built for research</p>
-					<h1 class="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Make HPC work easier to run, understand, and improve.</h1>
-					<p class="mt-6 max-w-xl text-base leading-relaxed text-[#e2eadf] sm:text-lg">{category.intro}</p>
+					<p class="font-mono text-xs uppercase tracking-[0.12em] text-[#E8A27F]">HPC & Data Tools / Built for research</p>
+					<h1 class="mt-5 text-4xl font-normal leading-tight tracking-[-0.025em] sm:text-5xl">Tools for the parts of HPC that eat your week.</h1>
+					<p class="mt-6 max-w-xl text-base leading-relaxed text-[#E9E4D8] sm:text-lg">{category.intro}</p>
 					<div class="mt-8 flex flex-wrap gap-3">
-						<a href="#tools" class="inline-flex items-center justify-center rounded-lg bg-[#f0d276] px-5 py-3 text-sm font-bold text-[#203b2b] transition-colors hover:bg-[#f8e6a8]">Explore the tools <span class="ml-2" aria-hidden="true">↓</span></a>
-						<a href="https://github.com/greensh16/hpc_dashboard_public/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10">Download HPC Dashboard <span class="ml-2" aria-hidden="true">↗</span></a>
+						<a href="#tools" class="inline-flex items-center justify-center bg-[#E8A27F] px-5 py-3 text-sm font-bold text-[#1B1A17] transition-colors hover:bg-[#F2C1A8]">Explore the tools <span class="ml-2" aria-hidden="true">↓</span></a>
+						<a href="https://github.com/greensh16/hpc_dashboard_public/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-white/40 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10">Download HPC Dashboard <span class="ml-2" aria-hidden="true">↗</span></a>
 					</div>
 				</div>
-				<div class="relative z-10 mt-10 rounded-2xl border border-white/15 bg-white/5 p-5 sm:p-6 lg:mt-0" aria-label="HPC workflow">
-					<p class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#f0d276]">From the job to the data</p>
+				<div class="relative z-10 mt-10 border border-white/20 p-5 sm:p-6 lg:mt-0" aria-label="HPC workflow">
+					<p class="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-[#E8A27F]">From the job to the data</p>
 					<ol class="space-y-4">
-						<li class="flex gap-4 border-t border-white/15 pt-4"><span class="font-mono text-xs font-bold text-[#f0d276]">01</span><span><strong class="block text-sm">Understand the run</strong><span class="mt-1 block text-xs leading-relaxed text-[#d7e2d4]">Job telemetry and resource use</span></span></li>
-						<li class="flex gap-4 border-t border-white/15 pt-4"><span class="font-mono text-xs font-bold text-[#f0d276]">02</span><span><strong class="block text-sm">Scale the analysis</strong><span class="mt-1 block text-xs leading-relaxed text-[#d7e2d4]">Distributed Dask workflows</span></span></li>
-						<li class="flex gap-4 border-t border-white/15 pt-4"><span class="font-mono text-xs font-bold text-[#f0d276]">03</span><span><strong class="block text-sm">Explore the data</strong><span class="mt-1 block text-xs leading-relaxed text-[#d7e2d4]">Zarr stores and file system usage</span></span></li>
+						<li class="flex gap-4 border-t border-white/15 pt-4"><span class="font-mono text-xs font-bold text-[#E8A27F]">01</span><span><strong class="block text-sm">Understand the run</strong><span class="mt-1 block text-xs leading-relaxed text-[#E9E4D8]">Job telemetry and resource use</span></span></li>
+						<li class="flex gap-4 border-t border-white/15 pt-4"><span class="font-mono text-xs font-bold text-[#E8A27F]">02</span><span><strong class="block text-sm">Scale the analysis</strong><span class="mt-1 block text-xs leading-relaxed text-[#E9E4D8]">Distributed Dask workflows</span></span></li>
+						<li class="flex gap-4 border-t border-white/15 pt-4"><span class="font-mono text-xs font-bold text-[#E8A27F]">03</span><span><strong class="block text-sm">Explore the data</strong><span class="mt-1 block text-xs leading-relaxed text-[#E9E4D8]">Zarr stores and file system usage</span></span></li>
 					</ol>
 				</div>
 			</header>
 
 			<section class="mb-14" aria-labelledby="hpc-problems-title">
-				<div class="mb-6 max-w-2xl"><p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-one">Why these tools exist</p><h2 id="hpc-problems-title" class="mt-2 text-2xl font-bold tracking-tight text-accent-base sm:text-3xl">Less time wrestling with HPC. More time on the research.</h2></div>
+				<div class="mb-6 max-w-2xl"><p class="font-mono text-xs uppercase tracking-[0.12em] text-accent-one">Why these tools exist</p><h2 id="hpc-problems-title" class="mt-2 text-3xl font-normal tracking-[-0.02em] text-accent-base sm:text-4xl">Each one started as a fix for my own work.</h2></div>
 				<div class="grid gap-4 md:grid-cols-3">
-					<div class="rounded-2xl border border-color-200 bg-white/80 p-6 dark:bg-color-75"><h3 class="text-lg font-bold text-accent-base">See what jobs actually used</h3><p class="mt-3 text-sm leading-relaxed text-light">Compare CPU, memory, I/O, and GPU use across runs. On Gadi, check queue load and project usage while planning the next job.</p><p class="mt-5 text-xs font-semibold text-accent-one">HPC Dashboard · logger-rs</p></div>
-					<div class="rounded-2xl border border-color-200 bg-white/80 p-6 dark:bg-color-75"><h3 class="text-lg font-bold text-accent-base">Get distributed work running</h3><p class="mt-3 text-sm leading-relaxed text-light">Set up Dask on your cluster and catch common problems in scientific Python code and job resource requests before submitting.</p><p class="mt-5 text-xs font-semibold text-accent-one">dask_setup · xray-cs</p></div>
-					<div class="rounded-2xl border border-color-200 bg-white/80 p-6 dark:bg-color-75"><h3 class="text-lg font-bold text-accent-base">Understand data and storage</h3><p class="mt-3 text-sm leading-relaxed text-light">Inspect Zarr stores quickly and find what is using space in large directory trees.</p><p class="mt-5 text-xs font-semibold text-accent-one">zarr-dump · rudu</p></div>
+					<div class="border-t border-accent-base pt-5"><h3 class="text-xl font-medium text-accent-base">See what jobs actually used</h3><p class="mt-3 text-sm leading-relaxed text-light">Most of us request resources by copying last month’s job script. These show what the job actually used, so you can ask for less and wait less in the queue.</p><p class="mt-5 text-xs font-semibold text-accent-one">HPC Dashboard · logger-rs</p></div>
+					<div class="border-t border-accent-base pt-5"><h3 class="text-xl font-medium text-accent-base">Get distributed work running</h3><p class="mt-3 text-sm leading-relaxed text-light">Set up Dask on your cluster and catch common problems in scientific Python code and job resource requests before submitting.</p><p class="mt-5 text-xs font-semibold text-accent-one">dask_setup · xray-cs</p></div>
+					<div class="border-t border-accent-base pt-5"><h3 class="text-xl font-medium text-accent-base">Understand data and storage</h3><p class="mt-3 text-sm leading-relaxed text-light">Inspect Zarr stores quickly and find what is using space in large directory trees.</p><p class="mt-5 text-xs font-semibold text-accent-one">zarr-dump · rudu</p></div>
 				</div>
 			</section>
 
 			<section class="mb-14 border-t border-color-200 pt-12" aria-labelledby="hpc-workflow-title">
-				<div class="mb-7 max-w-2xl"><p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-one">HPC Dashboard + logger-rs</p><h2 id="hpc-workflow-title" class="mt-2 text-2xl font-bold tracking-tight text-accent-base sm:text-3xl">From a job script to useful answers.</h2><p class="mt-3 text-sm leading-relaxed text-light sm:text-base">logger-rs records what your workload uses. HPC Dashboard reads the logs over SSH or from a local mount. The collector has been tested on Gadi with PBS and Setonix with Slurm.</p></div>
+				<div class="mb-7 max-w-2xl"><p class="font-mono text-xs uppercase tracking-[0.12em] text-accent-one">HPC Dashboard + logger-rs</p><h2 id="hpc-workflow-title" class="mt-2 text-3xl font-normal tracking-[-0.02em] text-accent-base sm:text-4xl">From a job script to useful answers.</h2><p class="mt-3 text-sm leading-relaxed text-light sm:text-base">logger-rs records what your workload uses. HPC Dashboard reads the logs over SSH or from a local mount. The collector has been tested on Gadi with PBS and Setonix with Slurm.</p></div>
 				<div class="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
 					<ol class="space-y-4">
-						<li class="flex gap-4 rounded-2xl border border-color-200 bg-white/80 p-5 dark:bg-color-75"><span class="font-mono text-xs font-bold text-accent-one">01</span><span><strong class="block text-base text-accent-base">Mark the workload</strong><span class="mt-1 block text-sm leading-relaxed text-light">Wrap the science in <code>telemetry_start</code> and <code>telemetry_stop</code>. Setup and data staging stay outside the measurement.</span></span></li>
-						<li class="flex gap-4 rounded-2xl border border-color-200 bg-white/80 p-5 dark:bg-color-75"><span class="font-mono text-xs font-bold text-accent-one">02</span><span><strong class="block text-base text-accent-base">Collect job telemetry</strong><span class="mt-1 block text-sm leading-relaxed text-light">logger-rs samples resource use while the job runs and writes the results to shared storage.</span></span></li>
-						<li class="flex gap-4 rounded-2xl border border-color-200 bg-white/80 p-5 dark:bg-color-75"><span class="font-mono text-xs font-bold text-accent-one">03</span><span><strong class="block text-base text-accent-base">Review the run</strong><span class="mt-1 block text-sm leading-relaxed text-light">Open the data in HPC Dashboard to inspect CPU, memory, I/O, and GPU use and plan the next request.</span></span></li>
+						<li class="flex gap-4 border-t border-color-300 pt-4"><span class="font-mono text-xs font-bold text-accent-one">01</span><span><strong class="block text-base text-accent-base">Mark the workload</strong><span class="mt-1 block text-sm leading-relaxed text-light">Wrap the science in <code>telemetry_start</code> and <code>telemetry_stop</code>. Setup and data staging stay outside the measurement.</span></span></li>
+						<li class="flex gap-4 border-t border-color-300 pt-4"><span class="font-mono text-xs font-bold text-accent-one">02</span><span><strong class="block text-base text-accent-base">Collect job telemetry</strong><span class="mt-1 block text-sm leading-relaxed text-light">logger-rs samples resource use while the job runs and writes the results to shared storage.</span></span></li>
+						<li class="flex gap-4 border-t border-color-300 pt-4"><span class="font-mono text-xs font-bold text-accent-one">03</span><span><strong class="block text-base text-accent-base">Review the run</strong><span class="mt-1 block text-sm leading-relaxed text-light">Open the data in HPC Dashboard to inspect CPU, memory, I/O, and GPU use and plan the next request.</span></span></li>
 					</ol>
-					<div class="overflow-hidden rounded-2xl bg-[#1a3424] p-6 text-[#edf3e9]">
-						<p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#f0d276]">From the Gadi PBS example</p>
-						<pre class="overflow-x-auto text-xs leading-6 sm:text-sm"><code>{exampleJob}</code></pre>
-						<p class="mt-5 text-xs leading-relaxed text-[#d6e4d2]">Use your own allocation, storage path, and workload. The measured region contains the model run.</p>
-						<a href="https://github.com/greensh16/logger-rs/blob/main/examples/gadi-job.pbs" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex text-sm font-semibold text-[#f0d276] hover:underline hover:underline-offset-4">View the complete example job ↗</a>
+					<div class="overflow-hidden bg-[#1B1A17] p-6 text-[#F4F1EA]">
+						<p class="mb-4 font-mono text-xs uppercase tracking-[0.12em] text-[#E8A27F]">From the Gadi PBS example</p>
+						<pre class="overflow-x-auto !bg-transparent text-xs leading-6 !text-[#F4F1EA] sm:text-sm"><code>{exampleJob}</code></pre>
+						<p class="mt-5 text-xs leading-relaxed text-[#E9E4D8]">Use your own allocation, storage path, and workload. The measured region contains the model run.</p>
+						<a href="https://github.com/greensh16/logger-rs/blob/main/examples/gadi-job.pbs" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex text-sm font-semibold text-[#E8A27F] hover:underline hover:underline-offset-4">View the complete example job ↗</a>
 					</div>
 				</div>
 			</section>
 		</>
 	) : (
 		<header class="mb-12 max-w-3xl">
-			<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-one">Portfolio / {String(category.projects.length).padStart(2, "0")} projects</p>
-			<h1 class="text-4xl font-bold tracking-tight text-accent-base sm:text-5xl">{category.title}</h1>
+			<p class="mb-3 font-mono text-xs uppercase tracking-[0.12em] text-accent-one">Portfolio / {String(category.projects.length).padStart(2, "0")} projects</p>
+			<h1 class="text-4xl font-normal tracking-[-0.025em] text-accent-base sm:text-6xl">{category.title}</h1>
 			<p class="mt-5 text-base leading-relaxed text-light sm:text-lg">{category.intro}</p>
 		</header>
 	)}
@@ -98,7 +98,7 @@ const meta = {
 			<a
 				href={`/software/${item.slug}/`}
 				aria-current={item.slug === category.slug ? "page" : undefined}
-				class:list={["rounded-full px-3 py-1.5 text-xs font-semibold transition-colors", item.slug === category.slug ? "bg-accent-base text-white dark:text-bgColor" : "bg-color-100 text-accent-base hover:bg-accent-one/15"]}
+				class:list={["px-3 py-1.5 font-mono text-xs uppercase tracking-[0.06em] transition-colors", item.slug === category.slug ? "bg-accent-base text-white dark:text-bgColor" : "border border-color-300 text-accent-base hover:border-accent-base"]}
 			>
 				{item.title}
 			</a>
@@ -106,15 +106,15 @@ const meta = {
 	</nav>
 
 	<section id="tools" aria-label={`${category.title} projects`} data-pagefind-body>
-		{isHpc && <div class="mb-6 max-w-2xl"><p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-one">The tools</p><h2 class="mt-2 text-2xl font-bold tracking-tight text-accent-base sm:text-3xl">Practical software for real HPC problems.</h2><p class="mt-3 text-sm leading-relaxed text-light sm:text-base">Explore each project to see what it does and how to get started.</p></div>}
+		{isHpc && <div class="mb-6 max-w-2xl"><p class="font-mono text-xs uppercase tracking-[0.12em] text-accent-one">The tools</p><h2 class="mt-2 text-3xl font-normal tracking-[-0.02em] text-accent-base sm:text-4xl">Pick the one that fits your problem.</h2><p class="mt-3 text-sm leading-relaxed text-light sm:text-base">Explore each project to see what it does and how to get started.</p></div>}
 		<ul class="grid gap-4 md:grid-cols-2">
 			{category.projects.map((project, index) => (
 				<li class:list={[isHpc && index === 0 && "md:col-span-2"]}>
-					<a href={`/software/${category.slug}/${project.slug}/`} class="group flex h-full min-h-[260px] flex-col rounded-2xl border border-color-200 bg-white/80 p-6 transition-all hover:-translate-y-0.5 hover:border-accent-one/50 hover:shadow-lg dark:bg-color-75">
+					<a href={`/software/${category.slug}/${project.slug}/`} class="group flex h-full flex-col border-t border-accent-base pb-6 pt-5 transition-colors hover:border-accent-one">
 						<span class="font-mono text-xs font-semibold text-accent-one">{isHpc && index === 0 ? "Featured tool" : `${String(index + 1).padStart(2, "0")} / ${String(category.projects.length).padStart(2, "0")}`}</span>
-						<h2 class="mt-8 flex items-start justify-between gap-4 text-xl font-bold tracking-tight text-accent-base"><span>{project.name}</span><span aria-hidden="true" class="shrink-0 text-accent-one transition-transform group-hover:translate-x-1">↗</span></h2>
+						<h2 class="mt-8 flex items-start justify-between gap-4 text-2xl font-normal tracking-tight text-accent-base"><span>{project.name}</span><span aria-hidden="true" class="shrink-0 text-accent-one transition-transform group-hover:translate-x-1">↗</span></h2>
 						<p class="mt-3 flex-1 text-sm leading-relaxed text-light">{project.description}</p>
-						<span class="mt-5 flex flex-wrap gap-2">{project.tags.map((tag) => <span class="rounded-full bg-color-100 px-2.5 py-1 text-[0.7rem] font-semibold text-accent-base">{tag}</span>)}</span>
+						<span class="mt-5 flex flex-wrap gap-2">{project.tags.map((tag) => <span class="border border-color-300 px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.04em] text-light">{tag}</span>)}</span>
 						<span class="mt-5 text-sm font-semibold text-accent-one">Explore project <span aria-hidden="true">→</span></span>
 					</a>
 				</li>
@@ -123,9 +123,9 @@ const meta = {
 	</section>
 
 	{isHpc && (
-		<section class="mt-14 rounded-[1.5rem] bg-[#203b2b] px-6 py-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-9 sm:py-10" aria-labelledby="hpc-contact-title">
-			<div class="max-w-2xl"><p class="text-xs font-bold uppercase tracking-[0.2em] text-[#f0d276]">Get in touch</p><h2 id="hpc-contact-title" class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Have an HPC problem to solve?</h2><p class="mt-3 text-sm leading-relaxed text-[#e2eadf] sm:text-base">Tell me what you are trying to run, understand, or improve. I would be glad to hear about the problem.</p></div>
-			<a href="mailto:sam.green@unsw.edu.au?subject=HPC%20software%20question" class="mt-6 inline-flex shrink-0 items-center justify-center rounded-lg bg-[#f0d276] px-5 py-3 text-sm font-bold text-[#203b2b] transition-colors hover:bg-[#f8e6a8] sm:mt-0">Email Sam <span class="ml-2" aria-hidden="true">↗</span></a>
+		<section class="mt-14 bg-[#1B1A17] px-6 py-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-9 sm:py-10" aria-labelledby="hpc-contact-title">
+			<div class="max-w-2xl"><p class="font-mono text-xs uppercase tracking-[0.12em] text-[#E8A27F]">Get in touch</p><h2 id="hpc-contact-title" class="mt-2 text-3xl font-normal tracking-[-0.02em] sm:text-4xl">Stuck on something similar?</h2><p class="mt-3 text-sm leading-relaxed text-[#E9E4D8] sm:text-base">Tell me what you’re trying to run. Odd HPC problems are my favourite kind.</p></div>
+			<a href="mailto:sam.green@unsw.edu.au?subject=HPC%20software%20question" class="mt-6 inline-flex shrink-0 items-center justify-center bg-[#E8A27F] px-5 py-3 text-sm font-bold text-[#1B1A17] transition-colors hover:bg-[#F2C1A8] sm:mt-0">Email Sam <span class="ml-2" aria-hidden="true">↗</span></a>
 		</section>
 	)}
 

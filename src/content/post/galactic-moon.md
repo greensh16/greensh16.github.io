@@ -33,7 +33,7 @@ Altitude is the easy one:
 - Valid range: **0° (horizon)** to **90° (straight up)**
 - Screen range: **y = 10** (bottom row) to **y = 0** (top row)
 
-So the code normalizes altitude into that 0–10 pixel span.
+So the code normalises altitude into that 0–10 pixel span.
 
 ### Mapping azimuth (and why it’s location-dependent)
 Azimuth is trickier because a tiny display can’t show *all* directions equally well.

@@ -29,7 +29,7 @@ export default {
           "@apply no-underline": {},
         },
         ".title": {
-          "@apply font-semibold text-accent-base": {},
+          "@apply font-medium text-accent-base": {},
         },
         ".data-footnote-backref": {
           "&:hover": {
@@ -97,7 +97,8 @@ export default {
       },
       fontFamily: {
         // Add any custom fonts here
-        sans: ["SFProRounded", ...fontFamily.sans],
+        sans: ["Newsreader", "Georgia", ...fontFamily.serif],
+        mono: ["IBM Plex Mono", ...fontFamily.mono],
         serif: ["CascadiaCode", ...fontFamily.serif],
       },
       transitionProperty: {
@@ -110,6 +111,10 @@ export default {
           css: {
             a: {
               "@apply citrus-link": "",
+            },
+            "h1, h2, h3, h4": {
+              fontWeight: "500",
+              letterSpacing: "-0.015em",
             },
             blockquote: {
               // "@apply !px-4 md:!px-6 !py-2 !border-s-[0.625rem] rounded-lg border-color-100 bg-color-75": "",

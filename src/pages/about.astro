@@ -1,0 +1,113 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	title: "About",
+	description: "Sam Green is a research software engineer at UNSW Sydney, building HPC tools and data infrastructure for climate research.",
+};
+
+const focus = [
+	{
+		title: "HPC tools for researchers",
+		text: "Software that helps people run, understand and improve their work on shared systems like NCI Gadi and Pawsey Setonix, including HPC Dashboard, dask_setup, rudu and zarr-dump.",
+	},
+	{
+		title: "Research data infrastructure",
+		text: "As the Centre’s Data Manager I look after multi-terabyte datasets: storage layout, capacity planning, access across teams, and automated validation and release pipelines.",
+	},
+	{
+		title: "Machine learning on HPC",
+		text: "GPU workflows for models such as Feilian-3D, a 3D U-Net for urban wind, and neural compression for atmospheric reanalysis.",
+	},
+	{
+		title: "Training and mentoring",
+		text: "Workshops, documentation and supervision on GPU workflows, HPC best practice and reproducible research software.",
+	},
+];
+
+const experience = [
+	{ years: "2024 – now", role: "Research Software Engineer", place: "UNSW Sydney · ARC Centre of Excellence for the Weather of the 21st Century" },
+	{ years: "2022 – 2024", role: "Computational Modelling Specialist", place: "UNSW Sydney · ARC Centre of Excellence for Climate Extremes" },
+	{ years: "2022", role: "Postdoctoral Researcher", place: "Dublin Institute for Advanced Studies" },
+	{ years: "2017 – 2021", role: "PhD, Computational Astrophysics", place: "Dublin Institute for Advanced Studies" },
+	{ years: "2017", role: "PRACE Summer of HPC intern", place: "Edinburgh Parallel Computing Centre" },
+	{ years: "2015 – 2016", role: "MSc, Space Science & Technology", place: "University College Dublin" },
+	{ years: "2011 – 2015", role: "BA, Physics & Astrophysics", place: "Trinity College Dublin" },
+];
+
+const tools = [
+	{ area: "Languages", items: "Python, Rust, C++, Bash, SQL" },
+	{ area: "HPC", items: "NCI Gadi, Pawsey Setonix, PBS Pro, Slurm, MPI, OpenMP" },
+	{ area: "Data", items: "NetCDF, Zarr, HDF5, xarray, Dask" },
+	{ area: "GPU & ML", items: "PyTorch, RAPIDS, Numba, OpenACC" },
+	{ area: "Delivery", items: "GitHub Actions, Docker, Apptainer" },
+];
+
+const contact = [
+	{ label: "Email", value: "sam.green@unsw.edu.au", url: "mailto:sam.green@unsw.edu.au" },
+	{ label: "GitHub", value: "greensh16", url: "https://github.com/greensh16" },
+	{ label: "ORCID", value: "0000-0003-1129-4676", url: "https://orcid.org/0000-0003-1129-4676" },
+	{ label: "LinkedIn", value: "samgreen22", url: "https://www.linkedin.com/in/samgreen22" },
+];
+---
+
+<PageLayout meta={meta}>
+	<header class="grid gap-10 border-b border-accent-base pb-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12">
+		<div>
+			<p class="mb-3 font-mono text-xs uppercase tracking-[0.12em] text-accent-one">About</p>
+			<h1 class="text-4xl font-normal leading-[1.08] tracking-[-0.025em] text-accent-base sm:text-6xl">I build the tools between the science and the machine.</h1>
+			<div class="mt-8 max-w-[36em] space-y-5 text-lg leading-relaxed text-textColor">
+				<p>I’m a research software engineer at UNSW Sydney, working with the ARC Centre of Excellence for the Weather of the 21st Century. I build HPC tools, data pipelines and machine learning workflows that help climate scientists spend less time fighting infrastructure and more time on research.</p>
+				<p>I came to this from computational astrophysics. My PhD at the Dublin Institute for Advanced Studies modelled stellar-wind bow shocks with large radiation-hydrodynamic simulations, which is where I learned to love supercomputers and the software that makes them usable.</p>
+			</div>
+		</div>
+		<aside class="border-color-300 lg:border-l lg:pl-7" aria-labelledby="contact-title">
+			<h2 id="contact-title" class="mb-4 font-mono text-xs uppercase tracking-[0.12em] text-accent-one">Get in touch</h2>
+			<dl class="divide-y divide-color-300 border-y border-color-300">
+				{contact.map((item) => (
+					<div class="flex flex-col gap-0.5 py-3">
+						<dt class="font-mono text-[0.7rem] uppercase tracking-[0.06em] text-light">{item.label}</dt>
+						<dd><a href={item.url} class="text-base text-accent-base underline decoration-color-300 underline-offset-4 hover:text-accent-one" {...(item.url.startsWith("http") ? { target: "_blank", rel: "me noreferrer" } : {})}>{item.value}</a></dd>
+					</div>
+				))}
+			</dl>
+		</aside>
+	</header>
+
+	<section class="border-b border-color-300 py-12" aria-labelledby="focus-title">
+		<h2 id="focus-title" class="mb-7 text-3xl font-normal tracking-[-0.02em] text-accent-base sm:text-4xl">What I work on</h2>
+		<div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+			{focus.map((item) => (
+				<div class="border-t border-accent-base pt-4">
+					<h3 class="text-xl font-medium text-accent-base">{item.title}</h3>
+					<p class="mt-2 text-base leading-relaxed text-light">{item.text}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="border-b border-color-300 py-12" aria-labelledby="experience-title">
+		<h2 id="experience-title" class="mb-7 text-3xl font-normal tracking-[-0.02em] text-accent-base sm:text-4xl">Experience and education</h2>
+		<ol class="border-t border-accent-base">
+			{experience.map((item) => (
+				<li class="grid gap-x-6 gap-y-1 border-b border-color-300 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline">
+					<span class="font-mono text-xs uppercase tracking-[0.06em] text-accent-one">{item.years}</span>
+					<span><span class="block text-xl text-accent-base">{item.role}</span><span class="mt-0.5 block text-base text-light">{item.place}</span></span>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<section class="py-12" aria-labelledby="tools-title">
+		<h2 id="tools-title" class="mb-7 text-3xl font-normal tracking-[-0.02em] text-accent-base sm:text-4xl">Tools I use</h2>
+		<dl class="border-t border-accent-base">
+			{tools.map((item) => (
+				<div class="grid gap-x-6 gap-y-1 border-b border-color-300 py-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline">
+					<dt class="font-mono text-xs uppercase tracking-[0.06em] text-light">{item.area}</dt>
+					<dd class="text-base text-textColor">{item.items}</dd>
+				</div>
+			))}
+		</dl>
+		<p class="mt-8 text-base text-light">Full record of papers and software: <a href="/publications/" class="text-accent-one underline underline-offset-4">Research</a>.</p>
+	</section>
+</PageLayout>

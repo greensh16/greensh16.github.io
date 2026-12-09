@@ -25,6 +25,12 @@ import {
 
 // https://astro.build/config
 export default defineConfig({
+  redirects: {
+    "/docs": "/software/",
+    "/docs/rudu": "/rudu/",
+    "/docs/feilian-3d": "/software/research/feilian-3d/",
+    "/docs/dask-setup": "/software/hpc/dask-setup/",
+  },
   image: {
     domains: ["webmention.io"],
   },
