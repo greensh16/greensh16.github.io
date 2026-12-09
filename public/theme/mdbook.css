@@ -1,0 +1,71 @@
+/*
+ * Field Notebook skin for mdBook docs (e.g. sgreen.au/rudu/).
+ * Linked from each book via docs/theme/sgreen.css (additional-css).
+ * Maps mdBook's per-theme variables onto the shared tokens.
+ */
+@import url("./tokens.css");
+
+html.light, html.rust, html:not(.js),
+html.navy, html.coal, html.ayu {
+	--bg: var(--fn-paper);
+	--fg: var(--fn-ink);
+	--sidebar-bg: var(--fn-paper-sunk);
+	--sidebar-fg: var(--fn-ink-soft);
+	--sidebar-non-existant: var(--fn-ink-faint);
+	--sidebar-active: var(--fn-accent);
+	--sidebar-spacer: var(--fn-rule);
+	--sidebar-header-border-color: var(--fn-rule);
+	--scrollbar: var(--fn-ink-faint);
+	--icons: var(--fn-ink-faint);
+	--icons-hover: var(--fn-accent);
+	--links: var(--fn-accent);
+	--inline-code-color: var(--fn-ink);
+	--theme-popup-bg: var(--fn-paper-raised);
+	--theme-popup-border: var(--fn-rule);
+	--theme-hover: var(--fn-accent-soft);
+	--quote-bg: transparent;
+	--quote-border: var(--fn-accent);
+	--warning-border: var(--fn-accent);
+	--table-border-color: var(--fn-rule);
+	--table-header-bg: var(--fn-paper-sunk);
+	--table-alternate-bg: var(--fn-rule-soft);
+	--searchbar-border-color: var(--fn-rule);
+	--searchbar-bg: var(--fn-paper-raised);
+	--searchbar-fg: var(--fn-ink);
+	--searchbar-shadow-color: transparent;
+	--searchresults-header-fg: var(--fn-ink-faint);
+	--searchresults-border-color: var(--fn-rule);
+	--searchresults-li-bg: var(--fn-paper-raised);
+	--search-mark-bg: var(--fn-accent-soft);
+	--color-scheme: var(--fn-scheme);
+	--mono-font: var(--fn-mono);
+}
+
+html { font-family: var(--fn-serif); }
+body { font-size: 1.75rem; line-height: 1.65; }
+.content { font-size: 1.05em; }
+.content h1, .content h2, .content h3, .content h4 {
+	font-family: var(--fn-serif); font-weight: 500; letter-spacing: -0.01em;
+}
+.content h1 { font-size: 2.6em; border-bottom: 1px solid var(--fn-rule); padding-bottom: .3em; }
+.content h2 { border-bottom: 1px solid var(--fn-rule-soft); padding-bottom: .2em; }
+.content a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.content a:hover { text-decoration-thickness: 2px; }
+.content :is(h1, h2, h3, h4) a.header, .content :is(h1, h2, h3, h4) a.header:hover { text-decoration: none; }
+
+/* labels, nav and chrome in mono, like the main site */
+.menu-title, .chapter, .nav-chapters, .mobile-nav-chapters, #searchbar, .searchresults-header,
+.content table th { font-family: var(--fn-mono); }
+.menu-title { font-weight: 500; font-size: 1.6rem; letter-spacing: .02em; }
+.chapter { font-size: 1.35rem; }
+.chapter li.part-title { color: var(--fn-ink-faint); text-transform: uppercase; letter-spacing: .08em; font-size: 1.15rem; }
+#menu-bar { border-bottom: 1px solid var(--fn-rule); }
+#menu-bar.bordered { border-block-end-color: var(--fn-rule); }
+
+/* code: flat, hairline, no rounded card */
+code { font-family: var(--fn-mono); font-size: 0.875em; }
+:not(pre) > code.hljs, :not(pre) > code { background: var(--fn-code-bg); padding: .1em .3em; border-radius: 2px; }
+pre { border: 1px solid var(--fn-rule); border-radius: 2px; }
+pre > code.hljs { background: var(--fn-paper-raised); }
+blockquote { border-block: none; border-inline-start: 3px solid var(--fn-accent); padding-inline-start: 1em; font-style: italic; }
+table { border-collapse: collapse; }
