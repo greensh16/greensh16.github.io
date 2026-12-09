@@ -1,0 +1,46 @@
+/*
+ * Field Notebook design tokens, shared by sgreen.au and every docs site
+ * served under sgreen.au/<software>/.
+ *
+ * Source of truth for colours mirrors src/styles/global.css. Change a value
+ * here and every docs site picks it up on next page load, no rebuild needed.
+ *
+ * Dark tokens apply to [data-theme="dark"] (main site, Furo), .fn-dark, and
+ * the dark mdBook themes (.navy, .coal, .ayu).
+ */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap");
+
+:root {
+	--fn-serif: "Newsreader", Georgia, "Times New Roman", serif;
+	--fn-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* light: paper and ink */
+	--fn-paper: hsl(43 33% 94%);        /* #F4F1EA */
+	--fn-paper-raised: hsl(43 33% 98%);
+	--fn-paper-sunk: hsl(43 24% 89%);
+	--fn-ink: hsl(43 8% 10% / 0.9675);
+	--fn-ink-soft: hsl(43 8% 10% / 0.745);
+	--fn-ink-faint: hsl(43 8% 10% / 0.605);
+	--fn-rule: hsl(43 8% 10% / 0.16);
+	--fn-rule-soft: hsl(43 8% 10% / 0.08);
+	--fn-accent: hsl(15 68% 38%);        /* rust */
+	--fn-accent-soft: hsl(15 68% 38% / 0.12);
+	--fn-code-bg: hsl(43 8% 10% / 0.06);
+	--fn-scheme: light;
+}
+
+[data-theme="dark"], .fn-dark,
+html.navy, html.coal, html.ayu {
+	--fn-paper: hsl(40 10% 9%);
+	--fn-paper-raised: hsl(40 9% 12%);
+	--fn-paper-sunk: hsl(40 10% 7%);
+	--fn-ink: hsl(45 25% 98% / 0.9675);
+	--fn-ink-soft: hsl(45 25% 98% / 0.745);
+	--fn-ink-faint: hsl(45 25% 98% / 0.605);
+	--fn-rule: hsl(45 25% 98% / 0.16);
+	--fn-rule-soft: hsl(45 25% 98% / 0.08);
+	--fn-accent: hsl(18 70% 66%);
+	--fn-accent-soft: hsl(18 70% 66% / 0.14);
+	--fn-code-bg: hsl(45 25% 98% / 0.07);
+	--fn-scheme: dark;
+}
