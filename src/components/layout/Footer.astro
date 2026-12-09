@@ -4,15 +4,12 @@ import { siteConfig } from "@/site.config";
 const year = new Date().getFullYear();
 ---
 
-<footer class="flex flex-col gap-4 border-t border-color-200 py-8 text-sm text-light sm:flex-row sm:items-center sm:justify-between">
-	<div>
-		<p class="font-semibold text-accent-base">Sam Green</p>
-		<p>Software, science, and the space between.</p>
-	</div>
-	<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-		<a class="hover:text-accent-base hover:underline" href="https://github.com/greensh16" target="_blank" rel="me noreferrer">GitHub ↗</a>
-		<a class="hover:text-accent-base hover:underline" href="https://orcid.org/0000-0003-1129-4676" target="_blank" rel="me noreferrer">ORCID ↗</a>
-		<a class="hover:text-accent-base hover:underline" href="/rss.xml">RSS</a>
-		<span>© {year} {siteConfig.author}</span>
+<footer class="flex flex-col gap-4 border-t border-accent-base py-8 font-mono text-xs text-light sm:flex-row sm:items-center sm:justify-between">
+	<p>© {year} {siteConfig.author} · Sydney</p>
+	<div class="flex flex-wrap items-center gap-x-5 gap-y-2 uppercase tracking-[0.06em]">
+		<a class="hover:text-accent-one hover:underline" href="mailto:sam.green@unsw.edu.au">Email</a>
+		<a class="hover:text-accent-one hover:underline" href="https://github.com/greensh16" target="_blank" rel="me noreferrer">GitHub ↗</a>
+		<a class="hover:text-accent-one hover:underline" href="https://orcid.org/0000-0003-1129-4676" target="_blank" rel="me noreferrer">ORCID ↗</a>
+		<a class="hover:text-accent-one hover:underline" href="/rss.xml">RSS</a>
 	</div>
 </footer>

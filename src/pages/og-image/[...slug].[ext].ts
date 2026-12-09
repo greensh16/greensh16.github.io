@@ -44,15 +44,15 @@ const ogOptions: SatoriOptions = {
 };
 
 const markup = (title: string, pubDate: string) =>
-  html`<div tw="flex flex-col w-full h-full bg-[#172f23] text-white">
+  html`<div tw="flex flex-col w-full h-full bg-[#1B1A17] text-white">
     <div tw="flex flex-col flex-1 w-full px-16 pt-16 justify-center">
-      <p tw="text-2xl mb-8 text-[#efd276] font-semibold">${pubDate}</p>
+      <p tw="text-2xl mb-8 text-[#E8A27F] font-semibold">${pubDate}</p>
       <h1 tw="text-6xl font-bold leading-snug max-w-[1060px]">${title}</h1>
     </div>
-    <div tw="flex items-center w-full px-16 py-9 border-t border-[#49694a]">
-      <div tw="flex items-center justify-center w-14 h-14 rounded-xl bg-[#efd276] text-[#172f23] text-2xl font-bold">SG</div>
+    <div tw="flex items-center w-full px-16 py-9 border-t border-[#3A3731]">
+      <div tw="flex items-center justify-center w-14 h-14 rounded-xl bg-[#E8A27F] text-[#1B1A17] text-2xl font-bold">SG</div>
       <p tw="ml-5 text-3xl font-semibold">${siteConfig.title}</p>
-      <p tw="ml-auto text-xl text-[#d8e1d0]">Software · Science · Open source</p>
+      <p tw="ml-auto text-xl text-[#E9E4D8]">Software · Science · Open source</p>
     </div>
   </div>`;
 

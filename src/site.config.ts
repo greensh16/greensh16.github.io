@@ -5,7 +5,7 @@ export const siteConfig: SiteConfig = {
 	author: "Sam Green",
 	// Date.prototype.toLocaleDateString() parameters, found in src/utils/date.ts.
 	date: {
-		locale: "en-US",
+		locale: "en-AU",
 		options: {
 			day: "numeric",
 			month: "short",
@@ -15,9 +15,9 @@ export const siteConfig: SiteConfig = {
 	// Used as the default description meta property and webmanifest description
 	description: "Sam Green builds open source software for climate science, research computing, and curious hardware projects.",
 	// HTML lang property, found in src/layouts/Base.astro L:18 & astro.config.ts L:48
-	lang: "en-US",
+	lang: "en-AU",
 	// Meta property, found in src/components/BaseHead.astro L:42
-	ogLocale: "en_US",
+	ogLocale: "en_AU",
 	// Used to construct the meta title property found in src/components/BaseHead.astro L:11, and webmanifest name found in astro.config.ts L:42
 	title: "Sam Green",
 };
@@ -34,10 +34,14 @@ export const menuLinks: { path: string; title: string }[] = [
 	},
 	{
 		path: "/posts/",
-		title: "Posts",
+		title: "Writing",
 	},
 	{
 		path: "/publications/",
-		title: "Publications",
+		title: "Research",
+	},
+	{
+		path: "/about/",
+		title: "About",
 	},
 ];

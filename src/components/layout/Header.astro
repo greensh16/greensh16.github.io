@@ -8,21 +8,15 @@ const isCurrent = (path: string) =>
 	path === "/" ? currentPath === "/" : currentPath.startsWith(path);
 ---
 
-<header class="site-header sticky top-0 z-40 flex h-20 items-center justify-between gap-4 border-b border-color-200 bg-bgColor/95 backdrop-blur-xl">
-	<a href="/" class="group inline-flex min-w-0 items-center gap-3 no-underline" aria-label="Sam Green, home">
-		<span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-base text-sm font-bold tracking-tight text-white transition-transform group-hover:-rotate-6 dark:text-bgColor" aria-hidden="true">SG</span>
-		<span class="flex min-w-0 flex-col leading-tight">
-			<strong class="truncate text-base font-bold tracking-tight text-accent-base">Sam Green</strong>
-			<span class="truncate text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-light">Research software</span>
-		</span>
-	</a>
+<header class="site-header sticky top-0 z-40 flex h-20 items-center justify-between gap-4 border-b border-accent-base bg-bgColor/95 backdrop-blur">
+	<a href="/" class="min-w-0 truncate text-[1.375rem] font-medium tracking-tight text-accent-base no-underline hover:text-accent-one" aria-label="Sam Green, home">Sam Green</a>
 
-	<nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
-		{menuLinks.map((link) => (
+	<nav aria-label="Main navigation" class="hidden items-center gap-7 md:flex">
+		{menuLinks.filter((link) => link.path !== "/").map((link) => (
 			<a
 				href={link.path}
 				aria-current={isCurrent(link.path) ? "page" : undefined}
-				class:list={["rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-color-100 hover:text-accent-base", isCurrent(link.path) ? "bg-color-100 text-accent-base" : "text-light"]}
+				class:list={["font-mono text-[0.8rem] uppercase tracking-[0.08em] transition-colors hover:text-accent-one", isCurrent(link.path) ? "text-accent-one underline underline-offset-[6px]" : "text-accent-base"]}
 			>
 				{link.title}
 			</a>
@@ -36,12 +30,12 @@ const isCurrent = (path: string) =>
 			<summary class="flex size-9 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-color-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-one" aria-label="Open menu">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="size-5"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
 			</summary>
-			<nav aria-label="Mobile navigation" class="absolute right-0 top-12 w-52 rounded-xl border border-color-200 bg-bgColor p-2 shadow-xl">
+			<nav aria-label="Mobile navigation" class="absolute right-0 top-12 w-52 border border-accent-base bg-bgColor p-2 shadow-lg">
 				{menuLinks.map((link) => (
 					<a
 						href={link.path}
 						aria-current={isCurrent(link.path) ? "page" : undefined}
-						class:list={["block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-color-100", isCurrent(link.path) ? "bg-color-100 text-accent-base" : "text-light"]}
+						class:list={["block px-3 py-2 font-mono text-xs uppercase tracking-[0.08em] hover:bg-color-100", isCurrent(link.path) ? "bg-color-100 text-accent-base" : "text-light"]}
 					>
 						{link.title}
 					</a>

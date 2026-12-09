@@ -3,6 +3,7 @@ export type SoftwareProject = {
 	name: string;
 	description: string;
 	github?: string;
+	docs?: string;
 	website?: { url: string; label: string };
 	download?: { url: string; label: string };
 	screenshot?: { url: string; alt: string; width: number; height: number; caption: string };
@@ -24,7 +25,7 @@ export const softwareCategories: SoftwareCategory[] = [
 		slug: "hpc",
 		title: "HPC & Data Tools",
 		summary: "Software that helps researchers run, understand, and improve work on HPC systems.",
-		intro: "I build practical software for researchers and HPC users: clearer job performance, simpler distributed setup, and faster ways to explore data and storage.",
+		intro: "Every one of these started as a way to make my own work on HPC less painful. Now they’re tidied up so you can use them too.",
 		projects: [
 			{
 				slug: "hpc-dashboard",
@@ -75,6 +76,7 @@ export const softwareCategories: SoftwareCategory[] = [
 			{
 				slug: "rudu",
 				name: "rudu",
+				docs: "/rudu/",
 				description: "A Rust-powered disk usage tool with parallel scanning and memory limits, designed to handle large and deep file systems.",
 				github: "https://github.com/greensh16/rudu",
 				caseStudy: {
@@ -113,6 +115,7 @@ export const softwareCategories: SoftwareCategory[] = [
 			{
 				slug: "rusilo",
 				name: "Rusilo",
+				docs: "/rusilo/",
 				description: "A Rust library, Python package, and command-line tool for reading LLNL Silo simulation files, including PION snapshots.",
 				github: "https://github.com/greensh16/rusilo",
 				website: { url: "https://www.sgreen.au/rusilo/", label: "Rusilo documentation" },
@@ -189,7 +192,7 @@ export const softwareCategories: SoftwareCategory[] = [
 		slug: "fun",
 		title: "Fun Projects",
 		summary: "Side projects in software, hardware, weather, and astronomy.",
-		intro: "Side projects for discovering code, working with MicroPython boards, and displaying weather and the night sky on LEDs.",
+		intro: "The stuff I build because it’s fun: weather and the Moon on a 53×11 LED matrix, and a nightly digest of GitHub repos worth a look.",
 		projects: [
 			{
 				slug: "repo-radar",
@@ -224,7 +227,7 @@ export const softwareCategories: SoftwareCategory[] = [
 			{
 				slug: "galactic-moon",
 				name: "Galactic Moon",
-				description: "A moon-position tracker that computes azimuth and altitude entirely on-device — no external API. Displays the moon's current sky position on an LED matrix using local astronomical math.",
+				description: "A tiny horizon on my desk that shows where the Moon is right now, worked out on the Pico itself.",
 				github: "https://github.com/greensh16/Galactic-Moon",
 				highlights: ["Calculate the Moon's sky position on the device.", "Show azimuth and altitude on an LED matrix.", "Run the display without relying on an external astronomy API."],
 				tags: ["MicroPython", "Astronomy", "LED Matrix"],

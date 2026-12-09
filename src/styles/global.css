@@ -4,74 +4,6 @@
 
 
 @font-face {
-	font-family: "SFProRounded";
-	src: url("../assets/fonts/SF-Pro-Rounded-Regular.latin.base.ttf") format("truetype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "SFProRounded";
-	src: url("../assets/fonts/SF-Pro-Rounded-Medium.latin.base.ttf") format("truetype");
-	font-weight: 500;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "SFProRounded";
-	src: url("../assets/fonts/SF-Pro-Rounded-Semibold.latin.base.ttf") format("truetype");
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "SFProRounded";
-	src: url("../assets/fonts/SF-Pro-Rounded-Bold.latin.base.ttf") format("truetype");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "SFProRounded";
-	src: url("../assets/fonts/SF-Pro-Rounded-Regular.latin.extend.ttf") format("truetype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-	unicode-range: U+0100-024F, U+1E00-1EFF;
-}
-
-@font-face {
-	font-family: "SFProRounded";
-	src: url("../assets/fonts/SF-Pro-Rounded-Medium.latin.extend.ttf") format("truetype");
-	font-weight: 500;
-	font-style: normal;
-	font-display: swap;
-	unicode-range: U+0100-024F, U+1E00-1EFF;
-}
-
-@font-face {
-	font-family: "SFProRounded";
-	src: url("../assets/fonts/SF-Pro-Rounded-Semibold.latin.extend.ttf") format("truetype");
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-	unicode-range: U+0100-024F, U+1E00-1EFF;
-}
-
-@font-face {
-	font-family: "SFProRounded";
-	src: url("../assets/fonts/SF-Pro-Rounded-Bold.latin.extend.ttf") format("truetype");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-	unicode-range: U+0100-024F, U+1E00-1EFF;
-}
-
-@font-face {
 	font-family: "CascadiaCode";
 	src: url("../assets/fonts/CascadiaCode.ttf") format("truetype");
 	font-weight: 400;
@@ -89,29 +21,29 @@
 		
 		/*** ОСНОВНЫЕ ЦВЕТА (Базовый, фон, акценты, текст) ***/
 		/* Базовый цвет-оттенок темы */
-		--hue: 45deg;
-		--saturation: 24%; /* Warm neutral surfaces */
+		--hue: 43deg;
+		--saturation: 33%; /* Field Notebook: warm paper */
 		
 		/* Фон (background) */
 		--bg-hue: var(--hue); /* Цвет-оттенок фона */
 		--bg-saturation: var(--saturation); /* Насыщенность оттенка фона и некоторых др. элементов, 0% - нет оттенка */
-		--bg-brightness: 98%; /* Light canvas */
+		--bg-brightness: 94%; /* Paper #F4F1EA */
 
 		/* Акценты */
-		--theme-accent-base: 137deg 35% 21%;
-		--theme-accent-one: 42deg 78% 31%;
-		--theme-accent-two: 42deg 78% 31%;
+		--theme-accent-base: 43deg 8% 10%; /* Ink */
+		--theme-accent-one: 15deg 68% 38%; /* Rust */
+		--theme-accent-two: 15deg 68% 38%;
 		
 		/* Вариант */ /* --theme-accent-two: 344deg 63% 45%; */
 		
 		/* Текст (foreground, цвет-яркость текста рассчитывается ниже на базе --theme-fg) */
-		--fg-hue: 137deg;
-		--fg-saturation: 20%;
-		--fg-brightness: 9%; /* Яркость для рассчета градаций цвета с оттенком, 0% - начиная от абсолютно черного */
+		--fg-hue: 43deg;
+		--fg-saturation: 8%;
+		--fg-brightness: 10%; /* Яркость для рассчета градаций цвета с оттенком, 0% - начиная от абсолютно черного */
 		--theme-text: var(--theme-color-850);
 
 		/*** ВТОРОСТЕПЕННЫЕ ЦВЕТА (Внешние ссылки, нейтральный акцент, цитаты) ***/
-		--theme-link: 42deg 78% 31%;
+		--theme-link: 15deg 68% 38%;
 		--theme-accent: var(--theme-color-600); /* Нейтральный акцент, рассчитывается ниже на базе --theme-fg */
 		--theme-quote: var(--theme-text); /* Цвет цитат */
 		
@@ -149,31 +81,31 @@
 
 		/*** ОСНОВНЫЕ ЦВЕТА (Базовый, фон, акценты, текст) ***/
 		/* Базовый цвет-оттенок темы */
-		--hue: 138deg;
-		--saturation: 25%;
+		--hue: 40deg;
+		--saturation: 10%;
 
 		/* Фон (background) */
 		--bg-hue: var(--hue); /* Цвет-оттенок фона */
 		--bg-saturation: var(--saturation); /* Насыщенность оттенка фона и некоторых др. элементов, 0% - нет оттенка */
-		--bg-brightness: 11%; /* Dark canvas */
+		--bg-brightness: 9%; /* Ink canvas */
 		/* Вариант 204deg 51% 14% */
 		/* Вариант 210deg 25% 15% */
 
 		/* Акценты */
-		--theme-accent-base: 46deg 30% 93%;
-		--theme-accent-one: 45deg 88% 70%;
-		--theme-accent-two: 45deg 88% 70%;
+		--theme-accent-base: 43deg 33% 93%;
+		--theme-accent-one: 18deg 70% 66%;
+		--theme-accent-two: 18deg 70% 66%;
 		/* --theme-accent-two: 0deg 75% 89%; */
 		/* --theme-accent-base: var(--hue) 97% 71%; */
 
 		/* Текст (foreground, цвет-яркость текста рассчитывается ниже на базе --theme-fg) */
 		--fg-hue: 45deg;
-		--fg-saturation: 18%;
+		--fg-saturation: 25%;
 		--fg-brightness: 98%; /* Яркость для рассчета градаций цвета с оттенком, 100% - начиная от абсолютно белого */
 		--theme-text: var(--theme-color-850);
 
 		/*** ВТОРОСТЕПЕННЫЕ ЦВЕТА (Внкшние ссылки, нейтральный акцент, цитаты) ***/
-		--theme-link: 45deg 88% 70%;
+		--theme-link: 18deg 70% 66%;
 		--theme-accent: var(--theme-color-600); /* Нейтральный акцент относительно текста */
 		--theme-quote: var(--theme-text); /* Цвет цитат */
 
@@ -233,7 +165,8 @@
 	}
 
 	html {
-		letter-spacing: 0.025em;
+		letter-spacing: 0;
+		font-optical-sizing: auto;
 	}
 
 	h1 {
